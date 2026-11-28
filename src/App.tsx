@@ -27,7 +27,10 @@ function Intro({ onDone }: { onDone: () => void }) {
   const open = () => {
     if (stage !== 'sealed') return;
     setStage('opening');
-    window.setTimeout(() => setStage('letter'), 650);
+    window.setTimeout(() => {
+      setStage('letter');
+      window.setTimeout(onDone, 1450);
+    }, 720);
   };
   return <motion.section role="dialog" aria-modal="true" aria-label="A surprise for Nishi" className="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-[#10091d] px-4 py-7" initial={{opacity:0}} animate={{opacity:1,transition:{duration:.85,ease:'easeOut'}}} exit={{opacity:0,transition:{duration:.45}}}>
     <div className="pointer-events-none absolute inset-0" style={{background:'radial-gradient(circle at 15% 20%,#51247a 0,transparent 30%),radial-gradient(circle at 85% 80%,#25143d 0,transparent 32%),linear-gradient(145deg,#fff5f7,#211432 55%,#160f25)'}}/>
@@ -52,7 +55,7 @@ function Intro({ onDone }: { onDone: () => void }) {
             </motion.div> : <motion.div key="welcome" initial={{opacity:0,y:18,scale:.96}} animate={{opacity:1,y:0,scale:1}} className="mt-5 rounded-2xl border border-[#69428b] bg-white/80 p-4">
               <p className="font-serif text-2xl font-bold text-[#e1c5ff]">A little place, just for you ♡</p>
               <p className="mt-2 text-xs leading-6 text-[#c0addb]">I put together a few things you love. Hope this little surprise makes you smile. 💜</p>
-              <motion.button type="button" onClick={onDone} whileHover={{scale:1.04}} whileTap={{scale:.97}} className="mt-4 rounded-full bg-[#8950c8] px-7 py-3 text-xs font-extrabold tracking-wider text-white shadow-lg shadow-pink-200">LET’S GO ✨</motion.button>
+              <p className="mt-4 text-[10px] font-semibold tracking-[.16em] text-[#c7b3d8]">YOUR LITTLE SURPRISE IS READY ♡</p>
             </motion.div>}
           </AnimatePresence>
           <p className="mt-5 text-[10px] font-semibold tracking-[.12em] text-[#c7b3d8]">With love, Your Bilal 💜</p>
