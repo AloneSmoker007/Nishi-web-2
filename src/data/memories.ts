@@ -1,4 +1,4 @@
-import busanConcert from '../assets/photos/01-busan-concert.jpg';
+import busanConcert from '..assets/photos/01-busan-concert.jpg';
 
 export interface Memory {
   id: string;
@@ -14,8 +14,8 @@ export interface Memory {
  * Real photos of Nishi (and Bilal).
  *
  * HOW TO ADD A PHOTO
- * 1. Save the picture into `src/assets/photos/` (any name, .jpg or .png).
- * 2. Import it at the top, e.g.  import firstMeet from '../assets/photos/first-meet.jpg';
+ * 1. Save the picture into `srcassets/photos/` (any name, .jpg or .png).
+ * 2. Import it at the top, e.g.  import firstMeet from '..assets/photos/first-meet.jpg';
  * 3. Add one entry below with that import.
  *
  * Order here is the order they appear. Keep the captions short and personal.
