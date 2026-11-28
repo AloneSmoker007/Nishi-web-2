@@ -23,51 +23,92 @@ function SectionTitle({ kicker, title, copy }: { kicker: string; title: string; 
   return <div className="mx-auto mb-12 max-w-2xl text-center"><Eyebrow>{kicker}</Eyebrow><h2 className="display-font text-4xl leading-tight sm:text-6xl">{title}</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#c8b9d2]">{copy}</p></div>;
 }
 function Intro({ onDone }: { onDone: () => void }) {
-  return <motion.div className="fixed inset-0 z-[80] grid place-items-center overflow-hidden bg-[#080510] px-5 py-8" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: .75 } }}>
-    <div className="absolute inset-0 intro-stars" />
-    <motion.div aria-hidden="true" className="absolute left-[12%] top-[18%] text-fuchsia-200/70" animate={{ y: [0,-13,0], rotate: [0,12,0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}><Sparkles size={22}/></motion.div>
-    <motion.div aria-hidden="true" className="absolute bottom-[18%] right-[13%] text-purple-200/70" animate={{ y: [0,12,0], rotate: [0,-12,0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}><Star size={19}/></motion.div>
-    <motion.div initial={{ y: 55, opacity: 0, rotateX: 12, scale: .88 }} animate={{ y: 0, opacity: 1, rotateX: 0, scale: 1 }} transition={{ duration: 1.05, ease: [0.2,0.75,0.25,1] }} className="relative w-full max-w-[430px]" style={{ perspective: 1200 }}>
-      <motion.div animate={{ y: [0,-5,0] }} transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }} className="relative overflow-hidden rounded-[2rem] border border-fuchsia-100/30 bg-[#1b1028] p-[7px] shadow-[0_30px_110px_#a855f755]">
-        <div className="relative overflow-hidden rounded-[1.65rem] border border-white/15">
-          <div className="relative h-44 overflow-hidden sm:h-52">
-            <img src="/assets/ai/hero-castle.jpg" alt="" className="h-full w-full object-cover object-center opacity-75" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1b1028] via-[#1b1028]/15 to-[#1b1028]/10" />
-            <div className="absolute inset-0 grid place-items-center"><motion.div animate={{ rotate: 360 }} transition={{ duration: 36, repeat: Infinity, ease: 'linear' }} className="grid h-20 w-20 place-items-center rounded-full border border-fuchsia-100/40 bg-[#160d22]/45 text-fuchsia-100 shadow-[0_0_45px_#d88cff66]"><Crown size={31} strokeWidth={1.1}/></motion.div></div>
+  const [stage, setStage] = useState<'sealed' | 'opening' | 'letter'>('sealed');
+  const open = () => {
+    if (stage !== 'sealed') return;
+    setStage('opening');
+    window.setTimeout(() => setStage('letter'), 650);
+  };
+  return <motion.section role="dialog" aria-modal="true" aria-label="A surprise for Nishi" className="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-[#fff3f5] px-4 py-7" initial={{opacity:1}} exit={{opacity:0,transition:{duration:.5}}}>
+    <div className="pointer-events-none absolute inset-0" style={{background:'radial-gradient(circle at 15% 20%,#ffd9e7 0,transparent 30%),radial-gradient(circle at 85% 80%,#d8efff 0,transparent 32%),linear-gradient(145deg,#fff5f7,#f6f0ff 55%,#edf8ff)'}}/>
+    <motion.span className="absolute left-[9%] top-[12%] text-3xl" animate={{y:[0,-12,0],rotate:[-8,8,-8]}} transition={{duration:4,repeat:Infinity}}>♡</motion.span>
+    <motion.span className="absolute right-[10%] top-[20%] text-2xl" animate={{y:[0,10,0],rotate:[8,-8,8]}} transition={{duration:5,repeat:Infinity}}>✦</motion.span>
+    <motion.div initial={{y:35,opacity:0,scale:.92}} animate={{y:0,opacity:1,scale:1}} transition={{type:'spring',stiffness:130,damping:17}} className="relative w-full max-w-[390px]">
+      <div className="overflow-hidden rounded-[2rem] border border-white/90 bg-white/75 p-3 shadow-[0_25px_80px_rgba(194,126,160,.25)] backdrop-blur-xl">
+        <div className="rounded-[1.55rem] border border-[#f6dce7] bg-gradient-to-b from-[#fffafd] to-[#fff0f5] px-5 pb-7 pt-6 text-center sm:px-8">
+          <p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#d17b9c]">A tiny surprise for you</p>
+          <h1 className="mt-2 font-serif text-4xl font-bold text-[#75465f]">Dear Nishi <span className="text-[#ec8eae]">♡</span></h1>
+          <p className="mt-2 text-xs text-[#a77b91]">A little world made with love and cuddles</p>
+          <div className="relative mx-auto mt-4 flex h-[190px] items-center justify-center overflow-hidden rounded-[1.35rem] bg-gradient-to-br from-[#ffe7ef] via-[#fff3f7] to-[#eaf5ff]">
+            <motion.div aria-hidden="true" className="absolute left-5 top-5 text-2xl" animate={{rotate:[0,12,0],scale:[1,1.12,1]}} transition={{duration:3,repeat:Infinity}}>♡</motion.div>
+            <motion.div aria-hidden="true" className="absolute bottom-5 right-6 text-xl" animate={{y:[0,-8,0]}} transition={{duration:2.8,repeat:Infinity}}>✿</motion.div>
+            <motion.img src="/assets/stickers/bubu-dudu-hug.gif" alt="Bubu and Dudu hugging" className="relative z-10 h-[170px] w-[210px] object-contain drop-shadow-[0_12px_18px_rgba(180,120,150,.18)]" animate={{y:[0,-5,0]}} transition={{duration:3.2,repeat:Infinity,ease:'easeInOut'}}/>
           </div>
-          <div className="relative px-6 pb-8 pt-1 text-center sm:px-10 sm:pb-10">
-            <p className="text-[9px] font-semibold uppercase tracking-[.42em] text-fuchsia-200">A SPECIAL INVITATION</p>
-            <h1 className="script-font mt-3 text-6xl text-white sm:text-7xl">For Nishi</h1>
-            <div className="mx-auto my-4 flex max-w-[180px] items-center gap-3 text-fuchsia-200/70"><span className="h-px flex-1 bg-fuchsia-100/25"/><Star size={11} fill="currentColor"/><span className="h-px flex-1 bg-fuchsia-100/25"/></div>
-            <p className="mx-auto max-w-xs text-[13px] leading-7 text-purple-100/70">A little universe filled with your favorite stars, sweetest memories, and a thousand shades of purple.</p>
-            <motion.button whileHover={{ scale: 1.045 }} whileTap={{ scale: .97 }} onClick={onDone} className="mt-7 inline-flex items-center gap-3 rounded-full border border-fuchsia-100/50 bg-gradient-to-r from-fuchsia-200 to-violet-200 px-7 py-3.5 text-[10px] font-bold tracking-[.2em] text-[#24112e] shadow-[0_8px_30px_#d879ff33] transition hover:shadow-[0_8px_40px_#d879ff66]">OPEN YOUR GIFT <ArrowRight size={15}/></motion.button>
-            <p className="mt-5 text-[10px] tracking-[.12em] text-white/35">Made with love · I Purple You 💜</p>
-          </div>
-          <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 h-7 w-7 rounded-tl-xl border-l border-t border-fuchsia-100/50"/>
-          <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 h-7 w-7 rounded-tr-xl border-r border-t border-fuchsia-100/50"/>
-          <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 h-7 w-7 rounded-bl-xl border-b border-l border-fuchsia-100/50"/>
-          <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 h-7 w-7 rounded-br-xl border-b border-r border-fuchsia-100/50"/>
+          <AnimatePresence mode="wait">
+            {stage !== 'letter' ? <motion.div key="envelope" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,scale:1.04,y:-10}} className="mt-5">
+              <motion.button type="button" onClick={open} disabled={stage==='opening'} whileHover={{scale:1.035,y:-2}} whileTap={{scale:.97}} className="w-full rounded-2xl border border-[#efb9ce] bg-gradient-to-r from-[#f7b7ce] via-[#f5c6d8] to-[#c7dff7] px-5 py-4 text-sm font-extrabold tracking-wide text-[#75465f] shadow-[0_8px_22px_rgba(220,150,180,.25)]">
+                {stage==='opening'?'Opening your little letter…':'💌 Tap to open your letter'}
+              </motion.button>
+            </motion.div> : <motion.div key="welcome" initial={{opacity:0,y:18,scale:.96}} animate={{opacity:1,y:0,scale:1}} className="mt-5 rounded-2xl border border-[#f2d3e0] bg-white/80 p-4">
+              <p className="font-serif text-2xl font-bold text-[#87536d]">Welcome to your happy place ♡</p>
+              <p className="mt-2 text-xs leading-6 text-[#a17a8d]">Bubu and Dudu saved a little surprise just for you. One tiny secret is waiting on the next screen!</p>
+              <motion.button type="button" onClick={onDone} whileHover={{scale:1.04}} whileTap={{scale:.97}} className="mt-4 rounded-full bg-[#e99bb8] px-7 py-3 text-xs font-extrabold tracking-wider text-white shadow-lg shadow-pink-200">LET’S GO ✨</motion.button>
+            </motion.div>}
+          </AnimatePresence>
+          <p className="mt-5 text-[10px] font-semibold tracking-[.12em] text-[#c094a8]">With love, Your Bilal 💗</p>
         </div>
-      </motion.div>
-      <p className="mt-5 text-center text-[9px] uppercase tracking-[.35em] text-white/35">A tiny surprise, just for you</p>
+      </div>
     </motion.div>
-  </motion.div>;
+  </motion.section>;
 }
 function PinGate({ onDone }: { onDone: () => void }) {
-  const [value, setValue] = useState('');
-  const [error, setError] = useState(false);
-  const add = (n: string) => {
-    if (value.length >= 8) return;
-    const next = value + n; setValue(next); setError(false);
-    if (next.length === 8) { if (next === PIN) window.setTimeout(onDone, 300); else { setError(true); window.setTimeout(() => setValue(''), 600); } }
+  type Mood = 'idle' | 'thinking' | 'sad' | 'crying' | 'happy';
+  const [value,setValue]=useState('');
+  const [mood,setMood]=useState<Mood>('idle');
+  const [wrongCount,setWrongCount]=useState(0);
+  const [status,setStatus]=useState('Enter your birthday PIN to unlock the magic ✨');
+  const [shaking,setShaking]=useState(false);
+  const stickers:Record<Mood,{src:string;alt:string;badge:string}> = {
+    idle:{src:'/assets/stickers/bubu-dudu-hug.gif',alt:'Bubu and Dudu hugging',badge:'💗'},
+    thinking:{src:'/assets/stickers/bubu-dudu-thinking.gif',alt:'Bubu and Dudu thinking',badge:'💭'},
+    sad:{src:'/assets/stickers/dudu-sad.gif',alt:'Dudu looking sad',badge:'🥺'},
+    crying:{src:'/assets/stickers/bubu-dudu-cry.gif',alt:'Bubu and Dudu crying',badge:'💧'},
+    happy:{src:'/assets/stickers/bubu-dudu-hug.gif',alt:'Bubu and Dudu celebrating',badge:'🎉'}
   };
-  return <div className="fixed inset-0 z-[70] grid place-items-center bg-[#090612]/95 px-5 backdrop-blur-xl"><div className="w-full max-w-sm rounded-[2rem] border border-white/10 bg-[#171020] p-7 text-center shadow-2xl">
-    <div className="mx-auto mb-5 grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-fuchsia-300/30 to-violet-500/20 text-fuchsia-100"><Lock size={26}/></div>
-    <Eyebrow>THE SECRET KEY</Eyebrow><h2 className="script-font text-5xl">Only for Nishi</h2><p className="mt-3 text-xs text-purple-100/55">A special date opens the door.</p>
-    <div className="my-7 flex justify-center gap-2">{Array.from({length:8},(_,i)=><span key={i} className={`h-2.5 w-2.5 rounded-full border ${i<value.length?'border-fuchsia-200 bg-fuchsia-200':'border-white/25'} `} />)}</div>
-    <div className="mx-auto grid max-w-[250px] grid-cols-3 gap-2">{['1','2','3','4','5','6','7','8','9','⌫','0','C'].map(k=><button key={k} onClick={()=>k==='C'?setValue(''):k==='⌫'?setValue(v=>v.slice(0,-1)):add(k)} className="h-12 rounded-xl border border-white/10 bg-white/[.04] text-sm transition hover:border-fuchsia-200/40 hover:bg-fuchsia-300/10">{k}</button>)}</div>
-    <p className={`mt-5 min-h-5 text-xs ${error?'text-rose-300':'text-purple-100/45'}`}>{error?'Not quite — try that special date again.':'With love, Your Bilal 💜'}</p>
-  </div></div>;
+  const add=(digit:string)=>{
+    if(value.length>=8||mood==='happy')return;
+    const next=value+digit;setValue(next);setMood('thinking');setStatus('One number at a time… Bubu & Dudu are cheering! 💗');
+    if(next.length===8){
+      if(next===PIN){setMood('happy');setStatus('Yay! Bubu & Dudu unlocked your surprise! 🎉');window.setTimeout(onDone,850);}
+      else {const count=wrongCount+1;setWrongCount(count);setMood(count>1?'crying':'sad');setStatus(count>1?'Oh nooo! Bubu & Dudu are crying. Try again!':'Oopsie! Dudu looks a little sad. Try again!');setShaking(true);window.setTimeout(()=>{setShaking(false);setValue('');setMood('idle');},750);}
+    }
+  };
+  const back=()=>{if(!value.length||mood==='happy')return;const next=value.slice(0,-1);setValue(next);setMood(next?'thinking':'idle');};
+  const clear=()=>{if(mood==='happy')return;setValue('');setMood('idle');setStatus('No hurry, take your time 🌷');};
+  useEffect(()=>{
+    const key=(e:KeyboardEvent)=>{if(/^[0-9]$/.test(e.key))add(e.key);else if(e.key==='Backspace')back();else if(e.key==='Escape')clear();};
+    window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
+  });
+  const sticker=stickers[mood];
+  return <motion.section role="dialog" aria-modal="true" aria-label="Nishi's secret PIN lock" initial={{opacity:0}} animate={{opacity:1}} className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-[#fdf2f7] px-4 py-6" style={{backgroundImage:'radial-gradient(circle at 12% 12%,#ffe0eb,transparent 32%),radial-gradient(circle at 90% 85%,#dcedff,transparent 35%)'}}>
+    <motion.div animate={shaking?{x:[0,-9,9,-7,7,0]}:{x:0}} transition={{duration:.42}} className="my-auto w-full max-w-[370px] rounded-[2rem] border border-white bg-white/85 p-5 text-center shadow-[0_24px_75px_rgba(190,128,158,.25)] backdrop-blur-xl sm:p-7">
+      <div className="relative mx-auto mb-4 flex h-36 w-36 items-center justify-center rounded-[1.7rem] border border-[#f5d5e1] bg-gradient-to-br from-[#ffe9f0] to-[#eaf4ff] p-2 shadow-inner">
+        <motion.img key={mood} src={sticker.src} alt={sticker.alt} className="h-full w-full object-contain" initial={{opacity:0,scale:.8}} animate={{opacity:1,scale:1}} transition={{type:'spring',stiffness:180,damping:16}}/>
+        <span className="absolute -right-2 -top-2 grid h-9 w-9 place-items-center rounded-full border-2 border-white bg-[#f5c5d8] text-lg shadow">{sticker.badge}</span>
+      </div>
+      <p className="text-[10px] font-extrabold uppercase tracking-[.25em] text-[#cf88a5]">A little secret for you</p>
+      <h2 className="mt-2 font-serif text-3xl font-bold text-[#80516a]">Nishi’s Secret Garden</h2>
+      <p aria-live="polite" className="mt-2 min-h-10 text-xs leading-5 text-[#a17b8f]">{status}</p>
+      <div className="my-4 flex justify-center gap-2.5" aria-label="PIN progress">{Array.from({length:8},(_,i)=><motion.span key={i} animate={i<value.length?{scale:[1,1.22,1]}:{scale:1}} className={`h-3 w-3 rounded-full border ${i<value.length?'border-[#e78fb0] bg-[#e78fb0] shadow-[0_0_10px_#f1b8ce]':'border-[#e8cbd7] bg-white'}`}/>)}</div>
+      <div className="mx-auto grid max-w-[285px] grid-cols-3 gap-2.5" role="group" aria-label="PIN keypad">
+        {['1','2','3','4','5','6','7','8','9'].map(d=><motion.button key={d} type="button" whileTap={{scale:.94}} onClick={()=>add(d)} className="h-12 rounded-2xl border border-[#f0d5e0] bg-white text-base font-bold text-[#8b5b73] shadow-[0_3px_9px_rgba(190,128,158,.09)] hover:bg-[#fff0f5]">{d}</motion.button>)}
+        <motion.button type="button" whileTap={{scale:.94}} onClick={clear} className="h-12 rounded-2xl border border-[#f0d5e0] bg-[#fff5f8] text-[10px] font-extrabold uppercase tracking-wider text-[#ba7a96]">Clear</motion.button>
+        <motion.button type="button" whileTap={{scale:.94}} onClick={()=>add('0')} className="h-12 rounded-2xl border border-[#f0d5e0] bg-white text-base font-bold text-[#8b5b73] shadow-[0_3px_9px_rgba(190,128,158,.09)] hover:bg-[#fff0f5]">0</motion.button>
+        <motion.button type="button" whileTap={{scale:.94}} onClick={back} className="h-12 rounded-2xl border border-[#f0d5e0] bg-[#fff5f8] text-lg text-[#ba7a96]">⌫</motion.button>
+      </div>
+      <p className="mt-5 text-[11px] font-semibold text-[#bd8ca2]">With love, Your Bilal 💗</p>
+    </motion.div>
+  </motion.section>;
 }
 function App() {
   const [intro, setIntro] = useState(() => sessionStorage.getItem('nishi_v2_intro') !== '1');
