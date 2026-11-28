@@ -6,11 +6,11 @@ type Mood = 'idle' | 'thinking' | 'sad' | 'crying' | 'happy';
 const CORRECT_PIN = '20062008';
 
 const STICKERS: Record<Mood, { src: string; alt: string; badge: string }> = {
-  idle: { src: '/assets/stickers/bubu-dudu-hug.gif', alt: 'Bubu and Dudu hugging', badge: '💜' },
-  thinking: { src: '/assets/stickers/bubu-dudu-thinking.gif', alt: 'Bubu and Dudu thinking', badge: '💭' },
-  sad: { src: '/assets/stickers/dudu-sad.gif', alt: 'Dudu looking sad', badge: '🥺' },
-  crying: { src: '/assets/stickers/bubu-dudu-cry.gif', alt: 'Bubu and Dudu crying', badge: '💧' },
-  happy: { src: '/assets/stickers/bubu-dudu-hug.gif', alt: 'Bubu and Dudu celebrating', badge: '🎉' },
+  idle: { src: 'assets/stickers/bubu-dudu-hug.gif', alt: 'Bubu and Dudu hugging', badge: '💜' },
+  thinking: { src: 'assets/stickers/bubu-dudu-thinking.gif', alt: 'Bubu and Dudu thinking', badge: '💭' },
+  sad: { src: 'assets/stickers/dudu-sad.gif', alt: 'Dudu looking sad', badge: '🥺' },
+  crying: { src: 'assets/stickers/bubu-dudu-cry.gif', alt: 'Bubu and Dudu crying', badge: '💧' },
+  happy: { src: 'assets/stickers/bubu-dudu-hug.gif', alt: 'Bubu and Dudu celebrating', badge: '🎉' },
 };
 
 export function PinLock({ onUnlock }: { onUnlock: () => void }) {

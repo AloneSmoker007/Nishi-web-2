@@ -6,13 +6,13 @@ import { PurpleFireworks } from './PurpleFireworks';
 
 // Official BIGHIT MUSIC member portraits (real photos, not AI-generated likenesses).
 const MEMBER_PHOTOS: Record<string, string> = {
-  rm: 'https://bighitsmusic.com/assets/images/bts/members/rm.jpg',
-  jin: 'https://bighitsmusic.com/assets/images/bts/members/jin.jpg',
-  suga: 'https://bighitsmusic.com/assets/images/bts/members/suga.jpg',
-  jhope: 'https://bighitsmusic.com/assets/images/bts/members/j-hope.jpg',
-  jimin: 'https://bighitsmusic.com/assets/images/bts/members/jimin.jpg',
-  v: 'https://bighitsmusic.com/assets/images/bts/members/v.jpg',
-  jk: 'https://bighitsmusic.com/assets/images/bts/members/jungkook.jpg',
+  rm: 'https://bighitsmusic.comassets/images/bts/members/rm.jpg',
+  jin: 'https://bighitsmusic.comassets/images/bts/members/jin.jpg',
+  suga: 'https://bighitsmusic.comassets/images/bts/members/suga.jpg',
+  jhope: 'https://bighitsmusic.comassets/images/bts/members/j-hope.jpg',
+  jimin: 'https://bighitsmusic.comassets/images/bts/members/jimin.jpg',
+  v: 'https://bighitsmusic.comassets/images/bts/members/v.jpg',
+  jk: 'https://bighitsmusic.comassets/images/bts/members/jungkook.jpg',
 };
 
 interface UniverseSectionsProps {
@@ -55,12 +55,12 @@ export function UniverseSections({ currentTrack, isPlaying, onSelectTrack }: Uni
       <section id="realms" className="mx-auto max-w-6xl px-4 py-10">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { href: '#ot7', title: 'OT7 Constellation', desc: 'Seven stars shining as one family.', img: '/assets/ai/realm-ot7-alt.jpg' },
-            { href: '#music', title: 'Music Galaxy', desc: '7 full playable tracks & BTS favorites.', img: '/assets/ai/realm-music.jpg' },
-            { href: '#taehyung', title: "V's Violet Corner", desc: "Kim Taehyung's royal violet sanctuary.", img: '/assets/ai/v-violet-corner.jpg' },
-            { href: '#busan', title: 'Busan Memories', desc: 'Unforgettable concert lights & keepsakes.', img: '/assets/ai/realm-memory.jpg' },
-            { href: '#quest', title: 'Seven-Star Quest', desc: 'Playable 60fps star-catching mini-game.', img: '/assets/ai/realm-quest.jpg' },
-            { href: '#wishes', title: 'Star Wishes', desc: 'Launch your wishes into the night sky.', img: '/assets/ai/realm-wishes.jpg' },
+            { href: '#ot7', title: 'OT7 Constellation', desc: 'Seven stars shining as one family.', img: 'assets/ai/realm-ot7-alt.jpg' },
+            { href: '#music', title: 'Music Galaxy', desc: '7 full playable tracks & BTS favorites.', img: 'assets/ai/realm-music.jpg' },
+            { href: '#taehyung', title: "V's Violet Corner", desc: "Kim Taehyung's royal violet sanctuary.", img: 'assets/ai/v-violet-corner.jpg' },
+            { href: '#busan', title: 'Busan Memories', desc: 'Unforgettable concert lights & keepsakes.', img: 'assets/ai/realm-memory.jpg' },
+            { href: '#quest', title: 'Seven-Star Quest', desc: 'Playable 60fps star-catching mini-game.', img: 'assets/ai/realm-quest.jpg' },
+            { href: '#wishes', title: 'Star Wishes', desc: 'Launch your wishes into the night sky.', img: 'assets/ai/realm-wishes.jpg' },
           ].map((r, i) => (
             <motion.a
               key={r.title}
@@ -94,7 +94,7 @@ export function UniverseSections({ currentTrack, isPlaying, onSelectTrack }: Uni
       {/* Full-Width OT7 Constellation Cinematic Band */}
       <section id="constellation-band" className="relative w-full overflow-hidden">
         <img
-          src="/assets/ai/realm-ot7-alt.jpg"
+          src="assets/ai/realm-ot7-alt.jpg"
           alt="Seven glowing constellation stars over a mirrored purple ocean"
           className="h-[46vh] min-h-[300px] w-full object-cover object-center"
           loading="lazy"
@@ -347,7 +347,7 @@ export function UniverseSections({ currentTrack, isPlaying, onSelectTrack }: Uni
         <div className="group glass-card gradient-border overflow-hidden rounded-3xl">
           <div className="overflow-hidden">
             <img
-              src="/assets/nishi-busan-memory.jpg"
+              src="assets/nishi-busan-memory.jpg"
               alt="Busan concert memory"
               className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
               loading="lazy"
@@ -365,7 +365,7 @@ export function UniverseSections({ currentTrack, isPlaying, onSelectTrack }: Uni
         <div id="bmw" className="group glass-card gradient-border overflow-hidden rounded-3xl">
           <div className="overflow-hidden">
             <img
-              src="/assets/ai/realm-road.jpg"
+              src="assets/ai/realm-road.jpg"
               alt="Purple night highway BMW dream road"
               className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
               loading="lazy"
@@ -415,7 +415,7 @@ export function UniverseSections({ currentTrack, isPlaying, onSelectTrack }: Uni
                 aria-label={letterOpen ? 'Close Your Purple Memory' : 'Open Your Purple Memory'}
               >
                 <img
-                  src="/assets/ai/surprise-box.jpg"
+                  src="assets/ai/surprise-box.jpg"
                   alt="Glowing purple gift box"
                   className="absolute inset-0 h-full w-full object-cover opacity-60 transition duration-500 group-hover:scale-110"
                 />
