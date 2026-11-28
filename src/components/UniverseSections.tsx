@@ -6,13 +6,13 @@ import { PurpleFireworks } from './PurpleFireworks';
 
 // Official BIGHIT MUSIC member portraits (real photos, not AI-generated likenesses).
 const MEMBER_PHOTOS: Record<string, string> = {
-  rm: 'https://bighitsmusic.comassets/images/bts/members/rm.jpg',
-  jin: 'https://bighitsmusic.comassets/images/bts/members/jin.jpg',
-  suga: 'https://bighitsmusic.comassets/images/bts/members/suga.jpg',
-  jhope: 'https://bighitsmusic.comassets/images/bts/members/j-hope.jpg',
-  jimin: 'https://bighitsmusic.comassets/images/bts/members/jimin.jpg',
-  v: 'https://bighitsmusic.comassets/images/bts/members/v.jpg',
-  jk: 'https://bighitsmusic.comassets/images/bts/members/jungkook.jpg',
+  rm: 'https://bighitsmusic.com/assets/images/bts/members/rm.jpg',
+  jin: 'https://bighitsmusic.com/assets/images/bts/members/jin.jpg',
+  suga: 'https://bighitsmusic.com/assets/images/bts/members/suga.jpg',
+  jhope: 'https://bighitsmusic.com/assets/images/bts/members/j-hope.jpg',
+  jimin: 'https://bighitsmusic.com/assets/images/bts/members/jimin.jpg',
+  v: 'https://bighitsmusic.com/assets/images/bts/members/v.jpg',
+  jk: 'https://bighitsmusic.com/assets/images/bts/members/jungkook.jpg',
 };
 
 interface UniverseSectionsProps {
