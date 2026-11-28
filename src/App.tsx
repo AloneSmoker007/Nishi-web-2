@@ -13,6 +13,7 @@ const GalaxyBackground = lazy(() =>
 import { PosterHero } from './components/PosterHero';
 import { SevenStarQuest } from './components/SevenStarQuest';
 import { StarWishes } from './components/StarWishes';
+import { Reveal } from './components/Reveal';
 import { UniverseSections } from './components/UniverseSections';
 import { TRACKS } from './data/universe';
 
@@ -145,23 +146,37 @@ export function App() {
           onSeek={handleSeek}
         />
 
-        <UniverseSections
-          currentTrack={track}
-          isPlaying={isPlaying}
-          onSelectTrack={handleSelectTrack}
-        />
+        <Reveal>
+          <UniverseSections
+            currentTrack={track}
+            isPlaying={isPlaying}
+            onSelectTrack={handleSelectTrack}
+          />
+        </Reveal>
 
-        <SevenStarQuest />
+        <Reveal>
+          <SevenStarQuest />
+        </Reveal>
 
-        <MemoryGallery />
+        <Reveal>
+          <MemoryGallery />
+        </Reveal>
 
-        <OpenWhenLetters />
+        <Reveal>
+          <OpenWhenLetters />
+        </Reveal>
 
-        <BirthdayCake />
+        <Reveal>
+          <BirthdayCake />
+        </Reveal>
 
-        <BirthdayStarMap />
+        <Reveal>
+          <BirthdayStarMap />
+        </Reveal>
 
-        <StarWishes />
+        <Reveal>
+          <StarWishes />
+        </Reveal>
       </main>
 
       {unlocked && <FloatingMagic />}

@@ -147,7 +147,7 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
                 </motion.g>
               </svg>
 
-              <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-fuchsia-100/80 bg-gradient-to-r from-fuchsia-500 via-purple-600 to-violet-700 px-6 py-3 text-sm font-bold text-white shadow-[0_0_30px_rgba(192,102,255,0.78)] transition duration-300 group-hover:scale-105">
+              <span className="shimmer-btn mt-5 inline-flex items-center gap-2 rounded-full border border-fuchsia-100/80 bg-gradient-to-r from-fuchsia-500 via-purple-600 to-violet-700 px-6 py-3 text-sm font-bold text-white shadow-[0_0_30px_rgba(192,102,255,0.78)] transition duration-300 group-hover:scale-105">
                 <Heart className="h-3.5 w-3.5 fill-current" /> Tap to open your letter
               </span>
             </motion.button>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Sparkles, Trash2 } from 'lucide-react';
+import { Meteors } from './Meteors';
 
 const STORAGE_KEY = 'nishi_v2_wishes';
 
@@ -40,6 +41,7 @@ export function StarWishes() {
 
   return (
     <section id="wishes" className="relative z-10 mx-auto max-w-5xl px-4 py-12">
+      <Meteors count={15} />
       <motion.div
         initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}

@@ -615,3 +615,43 @@ html {
     height: 225px;
   }
 }
+
+
+/* ===== Beautiful tips & tricks (purple-galaxy polish) =====
+   Techniques adapted from MagicUI (meteors, shimmer-button, blur-fade) and
+   gitlab.com/leisurelyleon/aurora (reduced-motion patterns). */
+
+/* Animated gradient text utility (the hero already uses .text-shimmer) */
+.animate-gradient {
+  background-size: 300% 100%;
+  animation: nishiGradientSlide 8s linear infinite;
+}
+@keyframes nishiGradientSlide { to { background-position: 300% center; } }
+
+/* Meteors — tiny shooting stars with fading tails */
+.animate-meteor { animation: nishiMeteor 3s linear infinite; }
+@keyframes nishiMeteor {
+  0% { transform: rotate(215deg) translateX(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotate(215deg) translateX(-500px); opacity: 0; }
+}
+
+/* Shimmer CTA — a starlight streak slides across the button */
+.shimmer-btn { position: relative; overflow: hidden; }
+.shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.5) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: nishiShimmer 3s ease-in-out infinite;
+}
+@keyframes nishiShimmer {
+  0% { transform: translateX(-120%); }
+  60%, 100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient, .animate-meteor, .shimmer-btn::after { animation: none; }
+}

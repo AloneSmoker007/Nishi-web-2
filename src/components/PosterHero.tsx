@@ -85,7 +85,7 @@ export function PosterHero({
       {/* Full-Bleed Fantasy Castle Background */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <img
-          src="/assets/ai/hero-castle.jpg"
+          src="assets/ai/hero-castle.jpg"
           alt="Moonlit purple castle above a waterfall with roses and lanterns"
           fetchPriority="high"
           decoding="async"

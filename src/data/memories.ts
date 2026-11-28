@@ -14,7 +14,7 @@ export interface Memory {
  * Real photos of Nishi (and Bilal).
  *
  * HOW TO ADD A PHOTO
- * 1. Save the picture into `src/assets/photos/` (any name, .jpg or .png).
+ * 1. Save the picture into `srcassets/photos/` (any name, .jpg or .png).
  * 2. Import it at the top, e.g.  import firstMeet from '../assets/photos/first-meet.jpg';
  * 3. Add one entry below with that import.
  *
