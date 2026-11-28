@@ -1,10 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap');
 @import "tailwindcss";
 :root{font-family:'DM Sans',system-ui,sans-serif;color:#f9efff;background:#090612;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 html{scroll-behavior:smooth;scroll-padding-top:5rem;overflow-x:clip}
 body{margin:0;min-width:320px;overflow-x:clip}
 ::selection{background:#b86bd8;color:white}
-.display-font{font-family:'Cinzel',serif;letter-spacing:-.035em}
+.display-font{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:-.025em}
+.intro-heading{font-family:'Cormorant Garamond',serif;letter-spacing:-.025em}
 .script-font{font-family:'Great Vibes',cursive}
 .ambient{z-index:0;background:radial-gradient(ellipse at 12% 20%,#60267b22,transparent 38%),radial-gradient(ellipse at 85% 60%,#a14ab51a,transparent 38%);mix-blend-mode:screen}
 .intro-stars{background-image:radial-gradient(1px 1px at 20% 30%,#fff9 99%,transparent),radial-gradient(1px 1px at 70% 20%,#e8b8ff99 99%,transparent),radial-gradient(2px 2px at 45% 75%,#fff7 99%,transparent),radial-gradient(1px 1px at 85% 80%,#fff8 99%,transparent);background-size:260px 220px;opacity:.65}
