@@ -29,16 +29,16 @@ function Intro({ onDone }: { onDone: () => void }) {
     setStage('opening');
     window.setTimeout(() => setStage('letter'), 650);
   };
-  return <motion.section role="dialog" aria-modal="true" aria-label="A surprise for Nishi" className="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-[#10091d] px-4 py-7" initial={{opacity:1}} exit={{opacity:0,transition:{duration:.5}}}>
+  return <motion.section role="dialog" aria-modal="true" aria-label="A surprise for Nishi" className="fixed inset-0 z-[80] flex items-center justify-center overflow-hidden bg-[#10091d] px-4 py-7" initial={{opacity:0}} animate={{opacity:1,transition:{duration:.85,ease:'easeOut'}}} exit={{opacity:0,transition:{duration:.45}}}>
     <div className="pointer-events-none absolute inset-0" style={{background:'radial-gradient(circle at 15% 20%,#51247a 0,transparent 30%),radial-gradient(circle at 85% 80%,#25143d 0,transparent 32%),linear-gradient(145deg,#fff5f7,#211432 55%,#160f25)'}}/>
     <motion.span className="absolute left-[9%] top-[12%] text-3xl" animate={{y:[0,-12,0],rotate:[-8,8,-8]}} transition={{duration:4,repeat:Infinity}}>♡</motion.span>
     <motion.span className="absolute right-[10%] top-[20%] text-2xl" animate={{y:[0,10,0],rotate:[8,-8,8]}} transition={{duration:5,repeat:Infinity}}>✦</motion.span>
     <motion.div initial={{y:35,opacity:0,scale:.92}} animate={{y:0,opacity:1,scale:1}} transition={{type:'spring',stiffness:130,damping:17}} className="relative w-full max-w-[390px]">
       <div className="overflow-hidden rounded-[2rem] border border-white/90 bg-white/75 p-3 shadow-[0_25px_80px_rgba(194,126,160,.25)] backdrop-blur-xl">
         <div className="rounded-[1.55rem] border border-[#f6dce7] bg-gradient-to-b from-[#21132f] to-[#2c1740] px-5 pb-7 pt-6 text-center sm:px-8">
-          <p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#c18be8]">A little BTS surprise for ARMY</p>
-          <h1 className="mt-2 font-serif text-4xl font-bold text-[#ead8ff]">Dear Nishi <span className="text-[#d7a5ff]">♡</span></h1>
-          <p className="mt-2 text-xs text-[#bba2d8]">A purple BTS universe made with love</p>
+          <p className="text-[10px] font-extrabold uppercase tracking-[.28em] text-[#c18be8]">A little note for you</p>
+          <h1 className="mt-2 intro-heading mt-2 text-4xl font-semibold text-[#ead8ff]">Dear Nishi <span className="text-[#d7a5ff]">♡</span></h1>
+          <p className="mt-2 text-xs text-[#bba2d8]">A small place for the things you love.</p>
           <div className="relative mx-auto mt-4 flex h-[190px] items-center justify-center overflow-hidden rounded-[1.35rem] bg-gradient-to-br from-[#3a2052] via-[#251437] to-[#1b1230]">
             <motion.div aria-hidden="true" className="absolute left-5 top-5 text-2xl" animate={{rotate:[0,12,0],scale:[1,1.12,1]}} transition={{duration:3,repeat:Infinity}}>♡</motion.div>
             <motion.div aria-hidden="true" className="absolute bottom-5 right-6 text-xl" animate={{y:[0,-8,0]}} transition={{duration:2.8,repeat:Infinity}}>✿</motion.div>
@@ -47,15 +47,15 @@ function Intro({ onDone }: { onDone: () => void }) {
           <AnimatePresence mode="wait">
             {stage !== 'letter' ? <motion.div key="envelope" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,scale:1.04,y:-10}} className="mt-5">
               <motion.button type="button" onClick={open} disabled={stage==='opening'} whileHover={{scale:1.035,y:-2}} whileTap={{scale:.97}} className="w-full rounded-2xl border border-[#8c55bd] bg-gradient-to-r from-[#9b59d0] via-[#7540a0] to-[#4d3a86] px-5 py-4 text-sm font-extrabold tracking-wide text-[#ead8ff] shadow-[0_8px_22px_rgba(220,150,180,.25)]">
-                {stage==='opening'?'Opening your little letter…':'💌 Tap to open your letter'}
+                {stage==='opening'?'Opening your little letter…':'💌 Tap to open this little note'}
               </motion.button>
             </motion.div> : <motion.div key="welcome" initial={{opacity:0,y:18,scale:.96}} animate={{opacity:1,y:0,scale:1}} className="mt-5 rounded-2xl border border-[#69428b] bg-white/80 p-4">
-              <p className="font-serif text-2xl font-bold text-[#e1c5ff]">Welcome to your happy place ♡</p>
-              <p className="mt-2 text-xs leading-6 text-[#c0addb]">Bubu and Dudu saved a little purple BTS surprise for you. One tiny secret is waiting on the next screen!</p>
+              <p className="font-serif text-2xl font-bold text-[#e1c5ff]">A little place, just for you ♡</p>
+              <p className="mt-2 text-xs leading-6 text-[#c0addb]">I put together a few things you love. Hope this little surprise makes you smile. 💜</p>
               <motion.button type="button" onClick={onDone} whileHover={{scale:1.04}} whileTap={{scale:.97}} className="mt-4 rounded-full bg-[#8950c8] px-7 py-3 text-xs font-extrabold tracking-wider text-white shadow-lg shadow-pink-200">LET’S GO ✨</motion.button>
             </motion.div>}
           </AnimatePresence>
-          <p className="mt-5 text-[10px] font-semibold tracking-[.12em] text-[#c094a8]">With love, Your Bilal 💜</p>
+          <p className="mt-5 text-[10px] font-semibold tracking-[.12em] text-[#c7b3d8]">With love, Your Bilal 💜</p>
         </div>
       </div>
     </motion.div>
