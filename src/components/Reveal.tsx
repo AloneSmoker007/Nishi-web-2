@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 
 /**
  * Blur-fade scroll reveal — sections "focus into existence" as they enter view.
- * Technique inspired by MagicUI `blur-fade.tsx` and gitlab.com/leisurelyleon/aurora `Reveal.tsx`.
+ * Technique adapted from MagicUI `blur-fade.tsx` and gitlab.com/leisurelyleon/aurora `Reveal.tsx`.
  * Renders a plain wrapper when the visitor prefers reduced motion.
  */
-export default function Reveal({ children, className }: { children: ReactNode; className?: string }) {
+export function Reveal({ children, className }: { children: ReactNode; className?: string }) {
   const reduced = useReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
   return (

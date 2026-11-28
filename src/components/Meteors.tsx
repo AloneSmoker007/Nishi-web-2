@@ -3,9 +3,9 @@ import { useReducedMotion } from 'framer-motion';
 
 /**
  * Shooting-star meteors — pure CSS animation on randomized dots with gradient tails.
- * Technique inspired by MagicUI `meteors.tsx`. Hidden entirely for reduced motion.
+ * Technique adapted from MagicUI `meteors.tsx`. Hidden entirely for reduced motion.
  */
-export default function Meteors({ count = 15 }: { count?: number }) {
+export function Meteors({ count = 15 }: { count?: number }) {
   const reduced = useReducedMotion();
   const meteors = useMemo(
     () =>
@@ -23,7 +23,7 @@ export default function Meteors({ count = 15 }: { count?: number }) {
         <span
           key={i}
           style={{ left: m.left, animationDelay: m.delay, animationDuration: m.duration }}
-          className="animate-meteor absolute top-[-5%] size-[3px] rounded-full bg-violet-200 shadow-[0_0_0_1px_rgba(255,255,255,.15)]"
+          className="animate-meteor absolute top-[-5%] h-[3px] w-[3px] rounded-full bg-violet-200 shadow-[0_0_0_1px_rgba(255,255,255,.15)]"
         >
           <span className="absolute top-1/2 h-px w-24 -translate-y-1/2 bg-gradient-to-r from-violet-300 to-transparent" />
         </span>

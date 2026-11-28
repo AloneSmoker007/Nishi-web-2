@@ -15,23 +15,26 @@ hidden. Inspired by MagicUI `blur-fade.tsx` and aurora's `Reveal.tsx`.
 Wraps: worlds, OT7, violet corner, music, memories, quest, wishes, letter, footer.
 
 ### 2. Animated gradient hero title
-The hero line "made for you." is filled with a slowly sliding
-fuchsia → violet → indigo gradient (`background-clip: text` + `bg-[300%]`
-position animation). Inspired by MagicUI `animated-gradient-text.tsx`.
+The classic design already ships this as `.text-shimmer` — the poster hero
+title "Nishi's Purple Universe ♥" is filled with a slowly sliding
+white → fuchsia → violet gradient (`background-clip: text`).
+An extra `.animate-gradient` utility is available for future use.
+Inspired by MagicUI `animated-gradient-text.tsx`.
 
-### 3. Purple-tinted glass panels — `.glass`
-Frosted panels (`backdrop-filter: blur(12px) saturate(140%)`) on the Music Room
-card and the final letter card, so the galaxy glows softly through them.
+### 3. Purple-tinted glass panels — `.glass-card` / `.glass`
+The classic design already ships frosted purple panels as `.glass-card`
+(`backdrop-filter: blur(16px) saturate(140%)`) — the galaxy glows softly
+through them. A lighter `.glass` utility is available for future panels.
 Tinted purple (not gray) per the Glassmorphism-Landing-Page study.
 
 ### 4. Shooting-star meteors — `src/components/Meteors.tsx`
-CSS-animated star dots with gradient tails streak across the "Make a wish"
+CSS-animated star dots with gradient tails streak across the "Star Wishes"
 section — wish upon a shooting star. Inspired by MagicUI `meteors.tsx`.
 Capped at 15 on screen; hidden entirely for reduced motion.
 
-### 5. Shimmer CTA buttons — `.shimmer-btn`
-A starlight streak slides across the main action buttons
-("Tap to open your letter", "LET'S GO", "OPEN YOUR LETTER").
+### 5. Shimmer CTA button — `.shimmer-btn`
+A starlight streak slides across the main action button
+(the envelope "Tap to open your letter" CTA).
 Inspired by MagicUI `shimmer-button.tsx`.
 
 ## Accessibility & mobile notes
