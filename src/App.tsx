@@ -23,14 +23,33 @@ function SectionTitle({ kicker, title, copy }: { kicker: string; title: string; 
   return <div className="mx-auto mb-12 max-w-2xl text-center"><Eyebrow>{kicker}</Eyebrow><h2 className="display-font text-4xl leading-tight sm:text-6xl">{title}</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#c8b9d2]">{copy}</p></div>;
 }
 function Intro({ onDone }: { onDone: () => void }) {
-  return <motion.div className="fixed inset-0 z-[80] grid place-items-center bg-[#080510] px-5" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: .8 } }}>
+  return <motion.div className="fixed inset-0 z-[80] grid place-items-center overflow-hidden bg-[#080510] px-5 py-8" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: .75 } }}>
     <div className="absolute inset-0 intro-stars" />
-    <motion.div initial={{ y: 30, opacity: 0, scale: .94 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ duration: 1, ease: 'easeOut' }} className="relative w-full max-w-lg text-center">
-      <div className="mx-auto mb-8 grid h-24 w-24 place-items-center rounded-full border border-fuchsia-200/30 bg-fuchsia-300/10 shadow-[0_0_90px_#a855f755]"><Gift size={38} strokeWidth={1.2} /></div>
-      <p className="text-[10px] uppercase tracking-[.45em] text-fuchsia-200">A little universe, made with love</p>
-      <h1 className="script-font mt-4 text-6xl text-white sm:text-7xl">For Nishi</h1>
-      <p className="mx-auto mt-5 max-w-sm text-sm leading-7 text-purple-100/65">Some gifts are opened. Some are explored. This one is yours.</p>
-      <button onClick={onDone} className="mt-9 inline-flex items-center gap-3 rounded-full border border-fuchsia-200/40 bg-white/10 px-7 py-3 text-xs font-semibold tracking-widest text-white backdrop-blur transition hover:bg-fuchsia-300/20">OPEN YOUR WORLD <ArrowRight size={15}/></button>
+    <motion.div aria-hidden="true" className="absolute left-[12%] top-[18%] text-fuchsia-200/70" animate={{ y: [0,-13,0], rotate: [0,12,0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}><Sparkles size={22}/></motion.div>
+    <motion.div aria-hidden="true" className="absolute bottom-[18%] right-[13%] text-purple-200/70" animate={{ y: [0,12,0], rotate: [0,-12,0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}><Star size={19}/></motion.div>
+    <motion.div initial={{ y: 55, opacity: 0, rotateX: 12, scale: .88 }} animate={{ y: 0, opacity: 1, rotateX: 0, scale: 1 }} transition={{ duration: 1.05, ease: [0.2,0.75,0.25,1] }} className="relative w-full max-w-[430px]" style={{ perspective: 1200 }}>
+      <motion.div animate={{ y: [0,-5,0] }} transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }} className="relative overflow-hidden rounded-[2rem] border border-fuchsia-100/30 bg-[#1b1028] p-[7px] shadow-[0_30px_110px_#a855f755]">
+        <div className="relative overflow-hidden rounded-[1.65rem] border border-white/15">
+          <div className="relative h-44 overflow-hidden sm:h-52">
+            <img src="/assets/ai/hero-castle.jpg" alt="" className="h-full w-full object-cover object-center opacity-75" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#1b1028] via-[#1b1028]/15 to-[#1b1028]/10" />
+            <div className="absolute inset-0 grid place-items-center"><motion.div animate={{ rotate: 360 }} transition={{ duration: 36, repeat: Infinity, ease: 'linear' }} className="grid h-20 w-20 place-items-center rounded-full border border-fuchsia-100/40 bg-[#160d22]/45 text-fuchsia-100 shadow-[0_0_45px_#d88cff66]"><Crown size={31} strokeWidth={1.1}/></motion.div></div>
+          </div>
+          <div className="relative px-6 pb-8 pt-1 text-center sm:px-10 sm:pb-10">
+            <p className="text-[9px] font-semibold uppercase tracking-[.42em] text-fuchsia-200">A SPECIAL INVITATION</p>
+            <h1 className="script-font mt-3 text-6xl text-white sm:text-7xl">For Nishi</h1>
+            <div className="mx-auto my-4 flex max-w-[180px] items-center gap-3 text-fuchsia-200/70"><span className="h-px flex-1 bg-fuchsia-100/25"/><Star size={11} fill="currentColor"/><span className="h-px flex-1 bg-fuchsia-100/25"/></div>
+            <p className="mx-auto max-w-xs text-[13px] leading-7 text-purple-100/70">A little universe filled with your favorite stars, sweetest memories, and a thousand shades of purple.</p>
+            <motion.button whileHover={{ scale: 1.045 }} whileTap={{ scale: .97 }} onClick={onDone} className="mt-7 inline-flex items-center gap-3 rounded-full border border-fuchsia-100/50 bg-gradient-to-r from-fuchsia-200 to-violet-200 px-7 py-3.5 text-[10px] font-bold tracking-[.2em] text-[#24112e] shadow-[0_8px_30px_#d879ff33] transition hover:shadow-[0_8px_40px_#d879ff66]">OPEN YOUR GIFT <ArrowRight size={15}/></motion.button>
+            <p className="mt-5 text-[10px] tracking-[.12em] text-white/35">Made with love · I Purple You 💜</p>
+          </div>
+          <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 h-7 w-7 rounded-tl-xl border-l border-t border-fuchsia-100/50"/>
+          <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 h-7 w-7 rounded-tr-xl border-r border-t border-fuchsia-100/50"/>
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 h-7 w-7 rounded-bl-xl border-b border-l border-fuchsia-100/50"/>
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 h-7 w-7 rounded-br-xl border-b border-r border-fuchsia-100/50"/>
+        </div>
+      </motion.div>
+      <p className="mt-5 text-center text-[9px] uppercase tracking-[.35em] text-white/35">A tiny surprise, just for you</p>
     </motion.div>
   </motion.div>;
 }
