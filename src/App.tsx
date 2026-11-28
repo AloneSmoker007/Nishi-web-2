@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowDown, ArrowLeft, ArrowRight, AudioLines, Cake, Check, ChevronDown, Crown, Gift, Heart, Lock, Mail, Menu, Music2, Pause, Play, Sparkles, Star, Volume2, X } from 'lucide-react';
 import { OT7_MEMBERS, TRACKS, FAVORITE_BTS_SONGS } from './data/universe';
@@ -13,7 +13,7 @@ const realms = [
   { title: 'Star Quest', tag: 'A tiny adventure', image: '/assets/ai/realm-quest.jpg', href: '#quest', copy: 'Find all seven stars hidden here.' },
 ];
 
-function Shell({ children }: { children: React.ReactNode }) {
+function Shell({ children }: { children: ReactNode }) {
   return <div className="min-h-screen overflow-hidden bg-[#090612] text-[#f9efff]">{children}</div>;
 }
 function Eyebrow({ children }: { children: React.ReactNode }) {
