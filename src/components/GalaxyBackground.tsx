@@ -31,9 +31,10 @@ function createNebulaTexture() {
   if (!ctx) return new THREE.Texture();
 
   const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, 'rgba(192,132,252,0.5)');
-  grad.addColorStop(0.4, 'rgba(147,51,234,0.25)');
-  grad.addColorStop(1, 'rgba(91,33,182,0)');
+  grad.addColorStop(0, 'rgba(217,167,199,0.46)');
+  grad.addColorStop(0.38, 'rgba(91,112,158,0.25)');
+  grad.addColorStop(0.72, 'rgba(230,197,141,0.09)');
+  grad.addColorStop(1, 'rgba(36,18,63,0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
@@ -78,7 +79,7 @@ export function GalaxyBackground() {
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
-    const palette = ['#ffffff', '#f5d0fe', '#e9d5ff', '#c084fc', '#fbcfe8', '#fde68a'].map(
+    const palette = ['#fffafc', '#f8e9f2', '#d9a7c7', '#b7c9ef', '#e6c58d', '#ffffff'].map(
       (color) => new THREE.Color(color)
     );
 
@@ -115,7 +116,7 @@ export function GalaxyBackground() {
     const nebulaCount = window.innerWidth < 640 ? 6 : 10;
     const nebulaPositions = new Float32Array(nebulaCount * 3);
     const nebulaColors = new Float32Array(nebulaCount * 3);
-    const nebulaPalette = ['#7c3aed', '#a855f7', '#c026d3', '#6d28d9'].map((c) => new THREE.Color(c));
+    const nebulaPalette = ['#344b78', '#6b79a8', '#d9a7c7', '#e6c58d', '#8c6b9f'].map((c) => new THREE.Color(c));
     for (let i = 0; i < nebulaCount; i++) {
       nebulaPositions[i * 3] = (Math.random() - 0.5) * 18;
       nebulaPositions[i * 3 + 1] = (Math.random() - 0.5) * 14;
@@ -133,7 +134,7 @@ export function GalaxyBackground() {
       map: nebulaTexture,
       vertexColors: true,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.22,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       sizeAttenuation: true,
@@ -213,6 +214,7 @@ export function GalaxyBackground() {
       <div className="nishi-aurora nishi-aurora-one" />
       <div className="nishi-aurora nishi-aurora-two" />
       <div className="nishi-aurora nishi-aurora-three" />
+      <div className="nishi-dream-dust" />
       <div className="nishi-moon-halo">
         <div className="nishi-moon" />
       </div>
