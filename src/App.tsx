@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { BirthdayCake } from './components/BirthdayCake';
 import { BirthdayStarMap } from './components/BirthdayStarMap';
-import { EnvelopeIntro } from './components/EnvelopeIntro';
+import { ParticleTulipWelcome } from './components/ParticleTulipWelcome';
 import { FloatingMagic } from './components/FloatingMagic';
 import { PinLock } from './components/PinLock';
 import { MemoryGallery } from './components/MemoryGallery';
@@ -20,7 +20,7 @@ import { TRACKS } from './data/universe';
 export function App() {
   const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem('nishi_v2_unlocked') === '1');
   const [envelopeDone, setEnvelopeDone] = useState(
-    () => sessionStorage.getItem('nishi_v2_unlocked') === '1' || sessionStorage.getItem('nishi_v2_envelope') === '1'
+    () => sessionStorage.getItem('nishi_v2_unlocked') === '1' || sessionStorage.getItem('nishi_v2_tulip_intro') === '1'
   );
   const [trackIndex, setTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -111,9 +111,9 @@ export function App() {
       />
 
       {!envelopeDone && (
-        <EnvelopeIntro
+        <ParticleTulipWelcome
           onOpen={() => {
-            sessionStorage.setItem('nishi_v2_envelope', '1');
+            sessionStorage.setItem('nishi_v2_tulip_intro', '1');
             setEnvelopeDone(true);
           }}
         />
