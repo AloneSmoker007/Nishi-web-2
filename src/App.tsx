@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BirthdayCake } from './components/BirthdayCake';
 import { BirthdayStarMap } from './components/BirthdayStarMap';
 import { EnvelopeIntro } from './components/EnvelopeIntro';
@@ -7,9 +7,6 @@ import { PinLock } from './components/PinLock';
 import { MemoryGallery } from './components/MemoryGallery';
 import { OpenWhenLetters } from './components/OpenWhenLetters';
 
-const GalaxyBackground = lazy(() =>
-  import('./components/GalaxyBackground').then((m) => ({ default: m.GalaxyBackground }))
-);
 import { PosterHero } from './components/PosterHero';
 import { SevenStarQuest } from './components/SevenStarQuest';
 import { StarWishes } from './components/StarWishes';
@@ -28,7 +25,6 @@ export function App() {
   const [duration, setDuration] = useState(0);
   const [shuffle, setShuffle] = useState(false);
   const [repeat, setRepeat] = useState(false);
-  const [glowMode, setGlowMode] = useState<'vivid' | 'twilight'>('vivid');
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const track = TRACKS[trackIndex];
@@ -94,11 +90,7 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#0b041c] text-purple-50">
-      <Suspense fallback={null}>
-        <GalaxyBackground />
-      </Suspense>
-
+    <div className="relative min-h-screen overflow-x-clip bg-[#030403] text-stone-100">
       <audio
         ref={audioRef}
         preload="metadata"
@@ -136,8 +128,6 @@ export function App() {
           duration={duration}
           shuffle={shuffle}
           repeat={repeat}
-          glowMode={glowMode}
-          onToggleGlow={() => setGlowMode((m) => (m === 'vivid' ? 'twilight' : 'vivid'))}
           onTogglePlay={handleTogglePlay}
           onPrev={handlePrev}
           onNext={handleNext}
