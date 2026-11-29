@@ -1,24 +1,32 @@
 import { useEffect, useRef, useState } from 'react';
-import { Heart, Music2 } from 'lucide-react';
-import { EnvelopeIntro } from './components/EnvelopeIntro';
+import { Heart, Languages, Music2 } from 'lucide-react';
+import { CinematicOpening } from './components/CinematicOpening';
 import { PinLock } from './components/PinLock';
+import { BirthdayBook } from './components/BirthdayBook';
+import { StoryChapter } from './components/StoryChapter';
 import { MemoryGallery } from './components/MemoryGallery';
+import { ScratchReveal } from './components/ScratchReveal';
+import { WishCards } from './components/WishCards';
+import { BirthdayCake } from './components/BirthdayCake';
 import { SimpleMusicPlayer } from './components/SimpleMusicPlayer';
 import { PersonalLetter } from './components/PersonalLetter';
 import { FlowerReveal } from './components/FlowerReveal';
+import { FireworkMoment } from './components/FireworkMoment';
 import { TRACKS } from './data/universe';
+
+type Language = 'en' | 'bn';
 
 export function App() {
   const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem('nishi_v2_unlocked') === '1');
-  const [envelopeDone, setEnvelopeDone] = useState(
-    () => sessionStorage.getItem('nishi_v2_unlocked') === '1' || sessionStorage.getItem('nishi_v2_envelope') === '1'
-  );
+  const [cinemaDone, setCinemaDone] = useState(() => sessionStorage.getItem('nishi_v2_unlocked') === '1');
+  const [language, setLanguage] = useState<Language>('en');
   const [trackIndex, setTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const track = TRACKS[trackIndex];
+  const bn = language === 'bn';
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -51,7 +59,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#0b0714] text-white">
+    <div className="film-app">
       <audio
         ref={audioRef}
         preload="metadata"
@@ -60,16 +68,11 @@ export function App() {
         onEnded={() => changeTrack(1)}
       />
 
-      {!envelopeDone && (
-        <EnvelopeIntro
-          onOpen={() => {
-            sessionStorage.setItem('nishi_v2_envelope', '1');
-            setEnvelopeDone(true);
-          }}
-        />
+      {!unlocked && !cinemaDone && (
+        <CinematicOpening onComplete={() => setCinemaDone(true)} />
       )}
 
-      {envelopeDone && !unlocked && (
+      {!unlocked && cinemaDone && (
         <PinLock
           onUnlock={() => {
             sessionStorage.setItem('nishi_v2_unlocked', '1');
@@ -78,28 +81,34 @@ export function App() {
         />
       )}
 
-      <main>
-        <section id="home" className="relative flex min-h-[76svh] items-center justify-center overflow-hidden px-5 py-24 text-center">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(124,58,237,.24),transparent_58%),linear-gradient(145deg,#10091e,#0b0714_65%)]" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0b0714] to-transparent" />
-          <div className="relative z-10 mx-auto max-w-3xl">
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.34em] text-violet-200/80">A little something, just for you</p>
-            <h1 className="font-script text-6xl leading-tight text-white sm:text-8xl">Nishi, this is for you.</h1>
-            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-violet-100/75 sm:text-base">
-              A few favourite moments, music, and words from the heart.
-            </p>
-            <a href="#music" className="mt-8 inline-flex items-center gap-2 rounded-full border border-violet-200/35 bg-violet-300/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-violet-300/20">
-              <Music2 className="h-4 w-4" /> Begin
-            </a>
-          </div>
+      <main className={`film-main ${unlocked ? 'film-main-ready' : 'film-main-locked'}`} aria-hidden={!unlocked}>
+        <header className="film-header">
+          <a className="film-wordmark" href="#home" aria-label="Nishi's birthday surprise home">nishi <span>♥</span></a>
+          <button type="button" className="language-toggle" onClick={() => setLanguage((current) => current === 'en' ? 'bn' : 'en')} aria-label={bn ? 'Switch to English' : 'বাংলায় দেখুন'}>
+            <Languages size={15} /> {bn ? 'English' : 'বাংলা'}
+          </button>
+        </header>
+
+        <section id="home" className="film-hero">
+          <div className="hero-light hero-light-left" aria-hidden="true" />
+          <div className="hero-light hero-light-right" aria-hidden="true" />
+          <div className="hero-topline"><span /> THE DAY IS ALL YOURS <span /></div>
+          <p className="hero-pretitle">{bn ? 'একটু ভালোবাসা, শুধু তোমার জন্য' : 'A LITTLE LOVE, JUST FOR YOU'}</p>
+          <h1>{bn ? 'শুভ জন্মদিন, নিশি' : <>Happy Birthday,<br /><em>Nishi.</em></>}</h1>
+          <p className="hero-description">{bn ? 'আজকের দিনটা তোমার মতোই সুন্দর হোক।' : 'May your day feel as lovely, bright and special as you are.'}</p>
+          <FireworkMoment language={language} />
+          <a className="hero-scroll" href="#birthday-book"><span>{bn ? 'তোমার চমক শুরু হোক' : 'LET THE SURPRISE BEGIN'}</span><i /></a>
+          <div className="hero-bottom-mark">20 · 06 <span>✦</span> A DAY TO REMEMBER</div>
         </section>
 
-        <div className="mx-auto flex max-w-5xl items-center justify-center gap-3 px-5 pb-2 text-violet-200/65">
-          <span className="h-px w-12 bg-violet-300/25" />
-          <Heart className="h-3.5 w-3.5" />
-          <span className="h-px w-12 bg-violet-300/25" />
-        </div>
+        <div className="film-divider" aria-hidden="true"><span /><Heart size={14} /><span /></div>
 
+        <BirthdayBook language={language} />
+        <StoryChapter language={language} />
+        <MemoryGallery />
+        <ScratchReveal language={language} />
+        <WishCards language={language} />
+        <BirthdayCake />
         <SimpleMusicPlayer
           track={track}
           isPlaying={isPlaying}
@@ -110,13 +119,13 @@ export function App() {
           onNext={() => changeTrack(1)}
           onSeek={seek}
         />
-
-        <MemoryGallery />
-        <PersonalLetter />
+        <PersonalLetter language={language} />
         <FlowerReveal />
 
-        <footer className="px-5 pb-10 pt-4 text-center text-xs text-violet-200/55">
-          Made with love, just for Nishi 💜
+        <footer className="film-footer">
+          <span className="footer-heart">♥</span>
+          <p>{bn ? 'তোমার জন্যই তৈরি করা এই ছোট্ট স্মৃতি।' : 'A little keepsake, made just for you.'}</p>
+          <strong>With love, Your Bilal 💜</strong>
         </footer>
       </main>
     </div>
