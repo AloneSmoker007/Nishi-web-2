@@ -17,13 +17,13 @@ export interface Ot7Member {
 }
 
 export const TRACKS: Track[] = [
-  { id: 'purple-dawn', title: 'Purple Dawn', subtitle: 'A soft instrumental', src: 'assets/audio/purple-dawn.mp3', emoji: '💜' },
-  { id: 'moonlit-castle', title: 'Soft Melody', subtitle: 'Made for Nishi', src: 'assets/audio/moonlit-castle.mp3', emoji: '🌙' },
-  { id: 'starlight-waltz', title: 'Gentle Waltz', subtitle: 'A quiet moment', src: 'assets/audio/starlight-waltz.mp3', emoji: '✨' },
-  { id: 'rose-garden', title: 'Rose Garden', subtitle: 'Soft and peaceful', src: 'assets/audio/rose-garden.mp3', emoji: '🌹' },
-  { id: 'paper-planes', title: 'Paper Planes', subtitle: 'A little daydream', src: 'assets/audio/paper-planes.mp3', emoji: '🕊️' },
-  { id: 'waterfall', title: 'Quiet Moments', subtitle: 'Slow and soothing', src: 'assets/audio/waterfall.mp3', emoji: '💧' },
-  { id: 'forever-purple', title: 'Forever Purple', subtitle: 'With love, Nishi', src: 'assets/audio/forever-purple.mp3', emoji: '🪷' },
+  { id: 'purple-dawn', title: 'Soft Morning', subtitle: 'A gentle instrumental', src: 'assets/audio/purple-dawn.mp3', emoji: '🌷' },
+  { id: 'moonlit-castle', title: 'Gentle Note', subtitle: 'Made for Nishi', src: 'assets/audio/moonlit-castle.mp3', emoji: '🎼' },
+  { id: 'starlight-waltz', title: 'Slow Waltz', subtitle: 'A quiet moment', src: 'assets/audio/starlight-waltz.mp3', emoji: '🎹' },
+  { id: 'rose-garden', title: 'Rose Petals', subtitle: 'Soft and peaceful', src: 'assets/audio/rose-garden.mp3', emoji: '🌹' },
+  { id: 'paper-planes', title: 'Little Daydream', subtitle: 'A little daydream', src: 'assets/audio/paper-planes.mp3', emoji: '🕊️' },
+  { id: 'waterfall', title: 'Still Waters', subtitle: 'Slow and soothing', src: 'assets/audio/waterfall.mp3', emoji: '💧' },
+  { id: 'forever-purple', title: 'Always, Purple', subtitle: 'With love, Nishi', src: 'assets/audio/forever-purple.mp3', emoji: '🪷' },
 ];
 
 export const FAVORITE_BTS_SONGS = [
