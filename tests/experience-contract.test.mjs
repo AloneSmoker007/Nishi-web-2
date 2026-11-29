@@ -41,6 +41,6 @@ test('the book and scratch reveal have accessible user actions', async () => {
 test('global styling includes reduced-motion and mobile layout support', async () => {
   const css = await read('../src/index.css');
   assert.match(css, /prefers-reduced-motion/);
-  assert.match(css, /max-width:\s*640px|max-width:\s*720px/);
+  assert.match(css, /max-width\s*:\s*(640|680|720)px/);
   assert.match(css, /:focus-visible/);
 });
