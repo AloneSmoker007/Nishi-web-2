@@ -74,12 +74,12 @@ function createTulipParticles(): Point[] {
     ...PETALS.flatMap((petal, index) =>
       sampleShape(
         petal.points,
-        index === 0 ? 190 : 155,
+        index === 0 ? 125 : 105,
         petal.color,
       ),
     ),
     ...GREEN_SHAPES.flatMap((shape, index) =>
-      sampleShape(shape, index === 0 ? 105 : 75, 'green'),
+      sampleShape(shape, index === 0 ? 58 : 42, 'green'),
     ),
   ];
 }
@@ -136,10 +136,10 @@ export function ParticleTulipWelcome({ onOpen }: ParticleTulipWelcomeProps) {
       const elapsed = now - startRef.current;
       const progress = Math.min(1, elapsed / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
-      const artWidth = Math.min(width * 0.84, height * 0.57);
+      const artWidth = Math.min(width * 0.78, height * 0.44);
       const artHeight = artWidth * 1.17;
       const originX = width / 2;
-      const originY = height * 0.425 - artHeight * 0.5;
+      const originY = height * 0.35 - artHeight * 0.5;
 
       // A quiet field of drifting light keeps the black sky alive without clutter.
       for (const star of ambience) {
@@ -182,7 +182,7 @@ export function ParticleTulipWelcome({ onOpen }: ParticleTulipWelcomeProps) {
         if (particle.color === 'rose' && particle.y < 0.23) color = '#ffe1e9';
 
         context.globalAlpha = alpha;
-        context.shadowBlur = particle.color === 'green' ? 7 : 10;
+        context.shadowBlur = particle.phase > 4.6 ? (particle.color === 'green' ? 6 : 8) : 0;
         context.shadowColor = color;
         context.fillStyle = color;
         context.beginPath();
