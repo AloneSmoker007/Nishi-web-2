@@ -22,22 +22,23 @@ function Tulip({ x, color, delay }: { x: number; color: string; delay: number })
   );
 }
 
-export function FlowerReveal() {
+export function FlowerReveal({ language = 'en' }: { language?: 'en' | 'bn' }) {
   const [revealed, setRevealed] = useState(false);
   const reduceMotion = useReducedMotion();
+  const bn = language === 'bn';
   return (
     <section id="flowers" className="story-section flower-finale">
       <div className="section-heading">
-        <span className="eyebrow">ONE LAST LITTLE SURPRISE</span>
-        <h2>Flowers, just for you.</h2>
-        <p>A little bunch of tulips to end your day with a smile.</p>
+        <span className="eyebrow">{bn ? 'শেষের ছোট্ট চমক' : 'ONE LAST LITTLE SURPRISE'}</span>
+        <h2>{bn ? 'তোমার জন্য ফুল।' : 'Flowers, just for you.'}</h2>
+        <p>{bn ? 'দিনের শেষে তোমার জন্য একগুচ্ছ টিউলিপ।' : 'A little bunch of tulips to end your day with a smile.'}</p>
       </div>
       <div className="flower-stage">
-        {!revealed && <button type="button" className="flower-reveal-button" onClick={() => setRevealed(true)}><Flower2 size={17} /> Open your flowers</button>}
+        {!revealed && <button type="button" className="flower-reveal-button" onClick={() => setRevealed(true)}><Flower2 size={17} /> {bn ? 'ফুলগুলো খুলে দেখো' : 'Open your flowers'}</button>}
         <AnimatePresence>
           {revealed && (
             <motion.div className="flower-bouquet" initial={{ opacity: 0, scale: .82, y: 25 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : .8, ease: 'easeOut' }}>
-              <svg viewBox="0 0 360 290" role="img" aria-label="A bouquet of lavender, blush and ivory tulips">
+              <svg viewBox="0 0 360 290" role="img" aria-label={bn ? 'ল্যাভেন্ডার, গোলাপি ও সাদা টিউলিপের তোড়া' : 'A bouquet of lavender, blush and ivory tulips'}>
                 <Tulip x={105} color="#ad8bd0" delay={reduceMotion ? 0 : .1} />
                 <Tulip x={180} color="#e8a9c4" delay={reduceMotion ? 0 : .28} />
                 <Tulip x={255} color="#f1e9ec" delay={reduceMotion ? 0 : .46} />
@@ -46,7 +47,7 @@ export function FlowerReveal() {
                 <path d="M180 269 L180 287 M180 278 Q154 266 148 280 Q165 290 180 284 Q195 290 212 280 Q206 266 180 278" fill="#e7c4dc" />
               </svg>
               {!reduceMotion && PETALS.map((petal) => <motion.span key={petal.id} className="falling-petal" style={{ left: petal.left }} initial={{ opacity: 0, y: -15, rotate: 0 }} animate={{ opacity: [0, .85, 0], y: 280, rotate: petal.rotate, x: [0, 16, -12, 20] }} transition={{ duration: petal.duration, delay: petal.delay, repeat: Infinity, ease: 'linear' }} />)}
-              <p><Heart size={15} fill="currentColor" /> I hope these make you smile.</p>
+              <p><Heart size={15} fill="currentColor" /> {bn ? 'আশা করি ফুলগুলো তোমাকে হাসাবে।' : 'I hope these make you smile.'}</p>
             </motion.div>
           )}
         </AnimatePresence>
