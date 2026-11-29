@@ -749,3 +749,86 @@ html { scrollbar-color: #52667d #020408; }
 @media (prefers-reduced-motion:reduce) {
   .animate-pulse-glow { animation:none; }
 }
+
+
+/* ===== MIDNIGHT GARDEN — black velvet, ivory florals, antique champagne ===== */
+:root {
+  color-scheme: dark;
+  --garden-black: #030403;
+  --garden-panel: #0b0f0b;
+  --garden-olive: #20291e;
+  --garden-ivory: #eee9df;
+  --garden-champagne: #c7ad7b;
+  --garden-leaf: #aab69a;
+  --garden-rose: #b8948d;
+}
+@layer base {
+  html { background: var(--garden-black); }
+  body { background: var(--garden-black); color: var(--garden-ivory); }
+  ::selection { background: rgba(199,173,123,.32); color: #fff; }
+}
+::-webkit-scrollbar-track { background: #030403; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg,#5b604b,#b39a6c); border-color:#030403; }
+::-webkit-scrollbar-thumb:hover { background:#d0bb91; }
+html { scrollbar-color:#827455 #030403; }
+
+.glass-card {
+  background: linear-gradient(145deg,rgba(22,29,21,.88),rgba(5,8,5,.96));
+  border-color:rgba(199,173,123,.22);
+  box-shadow:0 22px 64px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.gradient-border::before {
+  background:linear-gradient(135deg,rgba(220,202,158,.48),rgba(111,128,93,.14),rgba(220,202,158,.34));
+}
+.text-shimmer {
+  background-image:linear-gradient(100deg,#fff 8%,#eee9df 34%,#c7ad7b 54%,#fff 88%);
+  background-size:200% auto;
+}
+.animate-pulse-glow { animation-name:gardenGlow; }
+@keyframes gardenGlow {
+  0%,100% { box-shadow:0 0 14px rgba(199,173,123,.12); }
+  50% { box-shadow:0 0 26px rgba(199,173,123,.24); }
+}
+:focus-visible { outline-color:rgba(199,173,123,.88); }
+
+:is([class*="text-purple-"],[class*="text-violet-"]) { color:#e8e2d6 !important; }
+[class*="text-fuchsia-"] { color:#c7ad7b !important; }
+[class*="text-pink-"] { color:#c4a39a !important; }
+[class*="text-amber-"] { color:#d9c69b !important; }
+:is([class*="bg-purple-"],[class*="bg-violet-"],[class*="bg-fuchsia-"],[class*="bg-pink-"]) { background-color:rgba(22,29,21,.82) !important; }
+:is([class*="border-purple-"],[class*="border-violet-"],[class*="border-fuchsia-"],[class*="border-pink-"]) { border-color:rgba(199,173,123,.28) !important; }
+:is([class*="ring-purple-"],[class*="ring-violet-"],[class*="ring-fuchsia-"],[class*="ring-pink-"]) { --tw-ring-color:rgba(199,173,123,.5) !important; }
+:is([class*="shadow-purple-"],[class*="shadow-violet-"],[class*="shadow-fuchsia-"],[class*="shadow-pink-"]) { --tw-shadow-color:rgba(0,0,0,.5) !important; }
+:is([class*="from-purple-"],[class*="from-violet-"],[class*="from-fuchsia-"],[class*="from-pink-"]) {
+  --tw-gradient-from:#34402e var(--tw-gradient-from-position) !important;
+  --tw-gradient-to:rgb(52 64 46 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to) !important;
+}
+:is([class*="via-purple-"],[class*="via-violet-"],[class*="via-fuchsia-"],[class*="via-pink-"]) {
+  --tw-gradient-to:rgb(199 173 123 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops:var(--tw-gradient-from),#8d7955 var(--tw-gradient-via-position),var(--tw-gradient-to) !important;
+}
+:is([class*="to-purple-"],[class*="to-violet-"],[class*="to-fuchsia-"],[class*="to-pink-"]) { --tw-gradient-to:#b69a67 var(--tw-gradient-to-position) !important; }
+
+#home header {
+  border-color:rgba(199,173,123,.2) !important;
+  background:rgba(5,8,5,.78) !important;
+  box-shadow:0 8px 32px rgba(0,0,0,.52);
+  backdrop-filter:blur(18px);
+}
+#home > div.relative.z-10.border-t {
+  border-color:rgba(199,173,123,.2) !important;
+  background:rgba(5,8,5,.86) !important;
+}
+#home .font-script { text-shadow:0 2px 22px rgba(0,0,0,.72); }
+#home .animate-float-slow { display:none !important; }
+#home > div.pointer-events-none.absolute.inset-0.z-0 img { filter:brightness(.62) saturate(.82) contrast(1.08); }
+#home figure {
+  box-shadow:0 18px 44px rgba(0,0,0,.7);
+}
+.nishi-galaxy-background,.nishi-star-canvas,.nishi-moon-halo,.nishi-moon,
+.nishi-aurora,.nishi-dream-dust { display:none !important; }
+
+@media (prefers-reduced-motion:reduce) {
+  .animate-pulse-glow,.text-shimmer { animation:none; }
+}
