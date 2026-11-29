@@ -52,3 +52,11 @@ test('PIN input stays synchronous across rapid taps and checks the known birthda
   assert.match(pin, /unlockTimerRef/);
   assert.match(pin, /clearTimeout\(resetTimerRef\.current\)/);
 });
+
+test('the bilingual story chapter has a labelled, visible heading', async () => {
+  const story = await read('../src/components/StoryChapter.tsx');
+  assert.match(story, /aria-labelledby="chapter-title"/);
+  assert.match(story, /A little story, just for you/);
+  assert.match(story, /প্রতিটি সুন্দর গল্পে নতুন আলো আসে/);
+  assert.match(story, /initial=\{false\}/);
+});
