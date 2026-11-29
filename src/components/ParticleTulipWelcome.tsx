@@ -10,25 +10,28 @@ const PETALS = [
   {
     color: 'rose',
     points: [
-      [0.38, 0.55], [0.36, 0.31], [0.39, 0.18], [0.45, 0.10],
-      [0.50, 0.27], [0.55, 0.10], [0.61, 0.18], [0.64, 0.31],
-      [0.62, 0.55], [0.50, 0.61],
+      [0.37, 0.57], [0.35, 0.47], [0.35, 0.34], [0.38, 0.22],
+      [0.43, 0.13], [0.48, 0.20], [0.50, 0.31], [0.52, 0.20],
+      [0.57, 0.13], [0.62, 0.22], [0.65, 0.34], [0.65, 0.47],
+      [0.63, 0.57], [0.50, 0.63],
     ],
   },
   {
     color: 'left',
     points: [
-      [0.39, 0.56], [0.29, 0.50], [0.20, 0.39], [0.18, 0.29],
-      [0.23, 0.24], [0.29, 0.33], [0.32, 0.20], [0.39, 0.34],
-      [0.44, 0.49],
+      [0.40, 0.57], [0.32, 0.55], [0.25, 0.49], [0.19, 0.40],
+      [0.16, 0.31], [0.18, 0.25], [0.23, 0.27], [0.29, 0.36],
+      [0.30, 0.25], [0.34, 0.20], [0.39, 0.29], [0.43, 0.42],
+      [0.45, 0.53],
     ],
   },
   {
     color: 'right',
     points: [
-      [0.61, 0.56], [0.71, 0.50], [0.80, 0.39], [0.82, 0.29],
-      [0.77, 0.24], [0.71, 0.33], [0.68, 0.20], [0.61, 0.34],
-      [0.56, 0.49],
+      [0.60, 0.57], [0.68, 0.55], [0.75, 0.49], [0.81, 0.40],
+      [0.84, 0.31], [0.82, 0.25], [0.77, 0.27], [0.71, 0.36],
+      [0.70, 0.25], [0.66, 0.20], [0.61, 0.29], [0.57, 0.42],
+      [0.55, 0.53],
     ],
   },
 ];
@@ -50,7 +53,27 @@ function insidePolygon(x: number, y: number, polygon: number[][]) {
   return inside;
 }
 
+function smoothClosedPolygon(points: number[][], steps = 5): number[][] {
+  const smooth: number[][] = [];
+  for (let i = 0; i < points.length; i += 1) {
+    const p0 = points[(i - 1 + points.length) % points.length];
+    const p1 = points[i];
+    const p2 = points[(i + 1) % points.length];
+    const p3 = points[(i + 2) % points.length];
+    for (let step = 0; step < steps; step += 1) {
+      const t = step / steps;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2*p0[0] - 5*p1[0] + 4*p2[0] - p3[0]) * t2 + (-p0[0] + 3*p1[0] - 3*p2[0] + p3[0]) * t3);
+      const y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2*p0[1] - 5*p1[1] + 4*p2[1] - p3[1]) * t2 + (-p0[1] + 3*p1[1] - 3*p2[1] + p3[1]) * t3);
+      smooth.push([x, y]);
+    }
+  }
+  return smooth;
+}
+
 function sampleShape(polygon: number[][], count: number, color: string): Point[] {
+  polygon = smoothClosedPolygon(polygon);
   const xs = polygon.map((p) => p[0]);
   const ys = polygon.map((p) => p[1]);
   const minX = Math.min(...xs), maxX = Math.max(...xs);
