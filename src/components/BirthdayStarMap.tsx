@@ -132,7 +132,7 @@ export function BirthdayStarMap() {
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-purple-100/85">
               On <span className="font-semibold text-amber-200">June 20, 2008</span>, the sky arranged its brightest
-              constellations just for you. Since that day, you have been lighting up the universe for{' '}
+              constellations just for you. Since that day, you have been bringing light to the lives around you for{' '}
               <span className="font-bold text-fuchsia-200">{stats.daysAlive.toLocaleString()}</span> days.
             </p>
 
