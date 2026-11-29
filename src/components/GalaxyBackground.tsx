@@ -101,8 +101,8 @@ export function GalaxyBackground() {
         varying float vTwinkle;
         void main() {
           float radius = length(gl_PointCoord - vec2(0.5));
-          float glow = smoothstep(0.5, 0.02, radius);
-          float core = smoothstep(0.16, 0.0, radius);
+          float glow = (1.0 - smoothstep(0.02, 0.5, radius));
+          float core = (1.0 - smoothstep(0.0, 0.16, radius));
           float alpha = (glow * 0.38 + core * 0.62) * vTwinkle;
           if (alpha < 0.025) discard;
           gl_FragColor = vec4(vColor, alpha);
