@@ -55,7 +55,7 @@ export function StarWishes() {
             Star Wishes Constellation
           </h2>
           <p className="mt-1 text-sm text-purple-200/85">
-            Every wish you write becomes a glowing star saved in your universe.
+            Every wish you write stays here as a little reminder for the days ahead.
           </p>
         </div>
 
