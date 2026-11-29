@@ -14,7 +14,6 @@ import {
   Mail,
   Menu,
   MessageCircleHeart,
-  Moon,
   Music,
   Pause,
   Play,
@@ -24,7 +23,6 @@ import {
   SkipForward,
   Sparkles,
   Star,
-  Sun,
   X,
 } from 'lucide-react';
 import type { Track } from '../data/universe';
@@ -36,8 +34,6 @@ interface PosterHeroProps {
   duration: number;
   shuffle: boolean;
   repeat: boolean;
-  glowMode: 'vivid' | 'twilight';
-  onToggleGlow: () => void;
   onTogglePlay: () => void;
   onPrev: () => void;
   onNext: () => void;
@@ -60,8 +56,6 @@ export function PosterHero({
   duration,
   shuffle,
   repeat,
-  glowMode,
-  onToggleGlow,
   onTogglePlay,
   onPrev,
   onNext,
@@ -85,33 +79,15 @@ export function PosterHero({
       {/* Full-Bleed Fantasy Castle Background */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <img
-          src="assets/ai/hero-castle.jpg"
-          alt="Moonlit purple castle above a waterfall with roses and lanterns"
+          src="https://images.unsplash.com/photo-1650785642377-1d41b49e65f7?auto=format&fit=crop&w=2200&q=85"
+          alt="Real white tulips illuminated against a deep black background"
           fetchPriority="high"
           decoding="async"
-          className={`h-full w-full object-cover object-[center_26%] transition-all duration-700 ${
-            glowMode === 'vivid' ? 'brightness-95 saturate-125 contrast-105' : 'brightness-75 saturate-110'
-          }`}
+          className="h-full w-full object-cover object-[center_42%] brightness-[0.62] saturate-[0.82] contrast-[1.08]"
         />
-        <div className="absolute inset-0 bg-[radial-gradient(62%_52%_at_50%_34%,rgba(168,85,247,0.14)_0%,rgba(18,6,38,0.34)_56%,rgba(10,3,24,0.84)_100%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0f0424]/70 via-transparent to-[#0b031d]/90" />
+        <div className="absolute inset-0 bg-[radial-gradient(62%_52%_at_50%_34%,rgba(9,13,9,0.06)_0%,rgba(4,6,4,0.48)_56%,rgba(2,3,2,0.94)_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#030403]/35 via-[#030403]/20 to-[#030403]/95" />
 
-        {/* Floating Neon Butterflies */}
-        <span className="animate-float-slow absolute right-[23%] top-[19%] text-2xl drop-shadow-[0_0_14px_rgba(232,121,249,0.95)]">
-          🦋
-        </span>
-        <span
-          className="animate-float-slow absolute left-[22%] top-[53%] text-xl drop-shadow-[0_0_14px_rgba(216,118,255,0.95)]"
-          style={{ animationDelay: '-2.2s' }}
-        >
-          🦋
-        </span>
-        <span
-          className="animate-float-slow absolute bottom-[24%] right-[21%] text-xl drop-shadow-[0_0_14px_rgba(192,102,255,0.95)]"
-          style={{ animationDelay: '-4.1s' }}
-        >
-          🦋
-        </span>
       </div>
 
       {/* Top Pill Navbar */}
@@ -179,15 +155,6 @@ export function PosterHero({
 
           {/* Right Sun/Moon Toggle + Heart */}
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleGlow}
-              aria-label="Toggle sky brightness"
-              className="inline-flex items-center gap-1.5 rounded-full border border-purple-300/30 bg-[#220e48]/80 px-2.5 py-1.5 text-xs font-semibold text-purple-100 transition hover:border-fuchsia-300/70"
-            >
-              <Sun className={`h-3.5 w-3.5 ${glowMode === 'vivid' ? 'text-amber-300' : 'opacity-40'}`} />
-              <Moon className={`h-3.5 w-3.5 ${glowMode === 'twilight' ? 'text-fuchsia-300' : 'opacity-40'}`} />
-            </button>
             <a
               href="#letter"
               aria-label="Jump to secret letter"
