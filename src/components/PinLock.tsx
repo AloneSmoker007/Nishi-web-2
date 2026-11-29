@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Delete, Lock, Heart } from 'lucide-react';
+import { Delete, Heart, Lock } from 'lucide-react';
 
 type Mood = 'idle' | 'thinking' | 'sad' | 'crying' | 'happy';
-
 const CORRECT_PIN = '20062008';
 
 const STICKERS: Record<Mood, { src: string; alt: string; badge: string }> = {
@@ -17,154 +16,72 @@ export function PinLock({ onUnlock }: { onUnlock: () => void }) {
   const [entered, setEntered] = useState('');
   const [mood, setMood] = useState<Mood>('idle');
   const [wrongCount, setWrongCount] = useState(0);
-  const [status, setStatus] = useState('Enter your birthday PIN to unlock the magic ✨');
+  const [status, setStatus] = useState('A little keepsake code for this surprise.');
   const [shaking, setShaking] = useState(false);
+  const sticker = STICKERS[mood];
 
-  const handleDigit = (d: string) => {
+  const handleDigit = (digit: string) => {
     if (entered.length >= 8 || mood === 'happy') return;
-    const next = entered + d;
+    const next = entered + digit;
     setEntered(next);
     setMood('thinking');
-    setStatus('A little magic, one number at a time… 💭💜');
-
-    if (next.length === 8) {
-      if (next === CORRECT_PIN) {
-        setMood('happy');
-        setStatus('Welcome back, Nishi! Your purple surprise is opening… 🎉💜');
-        window.setTimeout(() => onUnlock(), 650);
-      } else {
-        const nextWrong = wrongCount + 1;
-        setWrongCount(nextWrong);
-        setMood(nextWrong > 1 ? 'crying' : 'sad');
-        setStatus(
-          nextWrong > 1
-            ? 'Oh nooo! Bubu & Dudu are crying 🥺💧 Try again!'
-            : 'Oopsie! Bubu is a little sad 🥺💜 Try again!'
-        );
-        setShaking(true);
-        window.setTimeout(() => {
-          setShaking(false);
-          setEntered('');
-        }, 520);
-      }
+    setStatus('One number at a time…');
+    if (next.length !== 8) return;
+    if (next === CORRECT_PIN) {
+      setMood('happy');
+      setStatus('Welcome, Nishi. Your surprise is ready 💜');
+      window.setTimeout(onUnlock, 650);
+      return;
     }
+    const attempt = wrongCount + 1;
+    setWrongCount(attempt);
+    setMood(attempt > 1 ? 'crying' : 'sad');
+    setStatus(attempt > 1 ? 'Bubu & Dudu are trying again with you 🥺' : 'Almost! Try once more 💜');
+    setShaking(true);
+    window.setTimeout(() => { setShaking(false); setEntered(''); }, 520);
   };
 
-  const handleBackspace = () => {
+  const backspace = () => {
     if (!entered.length || mood === 'happy') return;
     const next = entered.slice(0, -1);
     setEntered(next);
-    setMood(next.length ? 'thinking' : 'idle');
+    setMood(next ? 'thinking' : 'idle');
   };
 
-  const handleClear = () => {
+  const clear = () => {
     setEntered('');
     setMood('idle');
-    setStatus('PIN cleared. Take your time 🌷');
+    setStatus('Take your time.');
   };
 
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (/^[0-9]$/.test(e.key)) handleDigit(e.key);
-      else if (e.key === 'Backspace') handleBackspace();
-      else if (e.key === 'Escape') handleClear();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (/^[0-9]$/.test(event.key)) handleDigit(event.key);
+      else if (event.key === 'Backspace') backspace();
+      else if (event.key === 'Escape') clear();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   });
 
-  const sticker = STICKERS[mood];
-
   return (
-    <section
-      id="pin-lock"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Nishi's Purple Surprise PIN Lock"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#090318]/92 px-4 py-6 backdrop-blur-xl"
-    >
-      <div
-        className={`w-full max-w-[395px] rounded-3xl border border-purple-300/25 bg-gradient-to-b from-[#230e4a]/95 to-[#120629]/98 p-6 text-center shadow-[0_24px_80px_rgba(147,51,234,0.45)] ${
-          shaking ? 'animate-shake' : ''
-        }`}
-      >
-        <div className="relative mx-auto mb-3 flex h-36 w-36 items-center justify-center rounded-2xl border border-purple-200/40 bg-gradient-to-br from-white via-purple-50 to-fuchsia-100 p-2 shadow-[0_0_30px_rgba(216,130,255,0.4)]">
-          <img
-            src={sticker.src}
-            alt={sticker.alt}
-            className="h-full w-full object-contain"
-          />
-          <span className="absolute -right-2 -top-2 grid h-8 w-8 place-items-center rounded-full border border-purple-300/40 bg-[#2a1058] text-sm shadow-lg">
-            {sticker.badge}
-          </span>
+    <section id="pin-lock" role="dialog" aria-modal="true" aria-label="Nishi's keepsake entry" className="film-pin-overlay">
+      <div className={`film-pin-card ${shaking ? 'animate-shake' : ''}`}>
+        <div className="film-pin-sticker"><img src={sticker.src} alt={sticker.alt} /><span>{sticker.badge}</span></div>
+        <p className="eyebrow">A LITTLE KEEPSAKE</p>
+        <h1>Just for Nishi</h1>
+        <p className="film-pin-status" aria-live="polite">{status}</p>
+        <div className="film-pin-dots" aria-label={`${entered.length} of 8 digits entered`}>
+          {Array.from({ length: 8 }).map((_, index) => <span key={index} className={index < entered.length ? 'filled' : ''} />)}
         </div>
-
-        <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-fuchsia-300">
-          <Heart className="h-3.5 w-3.5" /> A Little Secret For You
-        </p>
-        <h1 className="font-script text-shimmer mt-1 text-4xl">
-          Nishi’s Purple Surprise
-        </h1>
-
-        <p className="mt-2 min-h-[2.4rem] text-xs font-medium text-purple-100/90" aria-live="polite">
-          {status}
-        </p>
-
-        {/* 8 PIN dots */}
-        <div className="my-4 flex items-center justify-center gap-2.5" aria-label="PIN progress">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <span
-              key={i}
-              className={`h-3 w-3 rounded-full border transition-all duration-200 ${
-                i < entered.length
-                  ? 'scale-110 border-fuchsia-200 bg-fuchsia-400 shadow-[0_0_12px_rgba(232,121,249,0.95)]'
-                  : 'border-purple-300/40 bg-purple-950/60'
-              }`}
-            />
-          ))}
+        <div className="film-keypad" role="group" aria-label="Keepsake keypad">
+          {['1','2','3','4','5','6','7','8','9'].map((digit) => <button type="button" key={digit} onClick={() => handleDigit(digit)} disabled={mood === 'happy'}>{digit}</button>)}
+          <button type="button" onClick={clear} className="pin-helper">Clear</button>
+          <button type="button" onClick={() => handleDigit('0')} disabled={mood === 'happy'}>0</button>
+          <button type="button" onClick={backspace} className="pin-helper" aria-label="Delete last digit"><Delete size={18} /></button>
         </div>
-
-        {/* Keypad */}
-        <div className="mx-auto grid max-w-[290px] grid-cols-3 gap-2.5" role="group" aria-label="PIN keypad">
-          {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
-            <button
-              key={d}
-              type="button"
-              data-pin-digit={d}
-              onClick={() => handleDigit(d)}
-              className="pin-key h-12 rounded-xl border border-purple-300/20 bg-purple-900/45 text-lg font-bold text-white transition hover:border-fuchsia-300/60 hover:bg-purple-700/60 active:scale-95"
-            >
-              {d}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={handleClear}
-            className="h-12 rounded-xl border border-purple-300/20 bg-purple-950/60 text-xs font-bold uppercase tracking-wider text-purple-200 transition hover:bg-purple-800/50 active:scale-95"
-          >
-            Clear
-          </button>
-          <button
-            type="button"
-            data-pin-digit="0"
-            onClick={() => handleDigit('0')}
-            className="pin-key h-12 rounded-xl border border-purple-300/20 bg-purple-900/45 text-lg font-bold text-white transition hover:border-fuchsia-300/60 hover:bg-purple-700/60 active:scale-95"
-          >
-            0
-          </button>
-          <button
-            type="button"
-            onClick={handleBackspace}
-            aria-label="Backspace"
-            className="flex h-12 items-center justify-center rounded-xl border border-purple-300/20 bg-purple-950/60 text-purple-200 transition hover:bg-purple-800/50 active:scale-95"
-          >
-            <Delete className="h-5 w-5" />
-          </button>
-        </div>
-
-        <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-purple-200/70">
-          <Lock className="h-3 w-3" /> With love, Your Bilal 💜
-        </p>
+        <p className="film-pin-foot"><Lock size={12} /> A little birthday moment, not a security lock.</p>
+        <p className="film-pin-sign">With love, Your Bilal 💜</p>
       </div>
     </section>
   );
