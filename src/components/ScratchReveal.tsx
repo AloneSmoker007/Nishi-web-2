@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { PointerEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Gift, Heart, Sparkles } from 'lucide-react';
 
@@ -33,7 +34,7 @@ export function ScratchReveal({ language }: { language: 'en' | 'bn' }) {
     setScratchReady(true);
   }, [bn]);
 
-  const eraseAt = (event: React.PointerEvent<HTMLCanvasElement>) => {
+  const eraseAt = (event: PointerEvent<HTMLCanvasElement>) => {
     if (revealed) return;
     const canvas = canvasRef.current;
     const context = canvas?.getContext('2d');
