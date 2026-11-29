@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Heart, Sparkles } from 'lucide-react';
+import { Heart, Mail } from 'lucide-react';
 
 interface EnvelopeIntroProps {
   onOpen: () => void;
@@ -27,10 +27,6 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
       {/* soft glowing backdrop */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.28),transparent_68%)] blur-lg" />
-        <div className="absolute left-[18%] top-[22%] h-2 w-2 rounded-full bg-fuchsia-200/80 shadow-[0_0_16px_rgba(232,121,249,0.9)]" />
-        <div className="absolute right-[22%] top-[30%] h-1.5 w-1.5 rounded-full bg-purple-100/80 shadow-[0_0_14px_rgba(216,180,254,0.9)]" />
-        <div className="absolute bottom-[26%] left-[30%] h-1.5 w-1.5 rounded-full bg-amber-200/80 shadow-[0_0_14px_rgba(253,230,138,0.9)]" />
-        <div className="absolute bottom-[32%] right-[28%] h-2 w-2 rounded-full bg-purple-200/70 shadow-[0_0_16px_rgba(216,180,254,0.9)]" />
       </div>
 
       <motion.p
@@ -39,7 +35,7 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
         transition={{ duration: 0.8 }}
         className="relative z-10 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.28em] text-fuchsia-300"
       >
-        <Sparkles className="h-3.5 w-3.5" /> A Letter Has Arrived
+        <Mail className="h-3.5 w-3.5" /> A Letter Has Arrived
       </motion.p>
 
       <motion.h1
@@ -179,7 +175,7 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
                 onClick={onOpen}
                 className="mt-5 inline-flex items-center gap-2 rounded-full border border-fuchsia-200/70 bg-gradient-to-r from-fuchsia-600 via-purple-600 to-violet-700 px-6 py-3 text-sm font-bold text-white shadow-[0_0_28px_rgba(192,102,255,0.75)] transition hover:scale-105"
               >
-                <Sparkles className="h-4 w-4" /> Step Inside
+                <Mail className="h-4 w-4" /> Step Inside
               </button>
               <p className="mt-3 text-[11px] text-purple-200/80">Take your time and enjoy 💜</p>
               </div>
