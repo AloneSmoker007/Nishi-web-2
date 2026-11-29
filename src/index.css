@@ -657,148 +657,113 @@ html {
 }
 
 
-/* ===== Royal Dream palette: violet + midnight blue + rose pink + champagne ===== */
+
+
+/* ===== CELESTIAL SAKURA — fresh visual identity ===== */
 :root {
-  --royal-violet: #24123f;
-  --midnight-blue: #344b78;
-  --rose-pink: #d9a7c7;
-  --champagne-gold: #e6c58d;
-  --pearl-lilac: #f4eaf7;
-  --royal-ink: #0e0a20;
+  --celestial-ink: #071827;
+  --deep-ocean: #102b43;
+  --ocean-blue: #1c4966;
+  --ice-blue: #a9dff0;
+  --sakura-pink: #f2adc4;
+  --pearl-white: #f5f7fa;
+  --silver-mist: #bdcbd9;
+  --soft-amethyst: #9c8cc9;
 }
-
 @layer base {
-  html {
-    background: var(--royal-ink);
-  }
-  body {
-    background: transparent;
-    color: var(--pearl-lilac);
-  }
-  ::selection {
-    background: rgba(217, 167, 199, .42);
-    color: #fffafc;
-  }
+  html { background: var(--celestial-ink); }
+  body { background: transparent; color: var(--pearl-white); }
+  ::selection { background: rgba(242,173,196,.42); color: #fff; }
 }
-
-::-webkit-scrollbar-track { background: #100d23; }
+::-webkit-scrollbar-track { background: #071827; }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--midnight-blue), var(--rose-pink), var(--champagne-gold));
-  border-color: #100d23;
+  background: linear-gradient(180deg, var(--ice-blue), var(--sakura-pink));
+  border-color: #071827;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #536b9a, #e8bfd8, #f1d7a8);
-}
-html { scrollbar-color: var(--rose-pink) #100d23; }
-
-.text-shimmer {
-  background-image: linear-gradient(100deg, #fffafc 8%, #e8bfd8 29%, var(--champagne-gold) 48%, #b7c9ef 67%, #fffafc 92%);
-  background-size: 220% auto;
-}
-
-.glass-card {
-  background: linear-gradient(145deg, rgba(52, 75, 120, .46), rgba(36, 18, 63, .82) 58%, rgba(20, 13, 37, .92));
-  border-color: rgba(217, 167, 199, .26);
-  box-shadow: 0 20px 60px rgba(5, 5, 20, .55), inset 0 1px 0 rgba(255, 250, 252, .09);
-}
-
-.gradient-border::before {
-  background: linear-gradient(135deg, rgba(230, 197, 141, .72), rgba(217, 167, 199, .65), rgba(93, 119, 170, .48), rgba(230, 197, 141, .66));
-}
-
-:focus-visible {
-  outline-color: rgba(230, 197, 141, .9);
-}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #d2f2fb, #f7c6d6); }
+html { scrollbar-color: var(--ice-blue) #071827; }
 
 .nishi-galaxy-background {
   background:
-    radial-gradient(ellipse at 16% 18%, rgba(52, 75, 120, .36), transparent 48%),
-    radial-gradient(ellipse at 82% 58%, rgba(217, 167, 199, .18), transparent 44%),
-    radial-gradient(ellipse at 52% 96%, rgba(230, 197, 141, .09), transparent 38%),
-    linear-gradient(180deg, #17132d 0%, #100d23 54%, #090816 100%);
+    radial-gradient(ellipse 70% 44% at 18% 22%, rgba(57,137,174,.32), transparent 72%),
+    radial-gradient(ellipse 50% 40% at 82% 38%, rgba(242,173,196,.22), transparent 74%),
+    radial-gradient(ellipse 55% 35% at 48% 100%, rgba(156,140,201,.13), transparent 76%),
+    linear-gradient(155deg, #102b43 0%, #0b2034 42%, #071827 76%, #050f1a 100%);
 }
-
+.nishi-aurora { opacity: .24; filter: blur(78px); }
 .nishi-aurora-one {
-  background: radial-gradient(ellipse, rgba(92, 119, 171, .9) 0%, rgba(52, 75, 120, .52) 40%, transparent 74%);
-}
-.nishi-aurora-two {
-  background: radial-gradient(ellipse, rgba(217, 167, 199, .82) 0%, rgba(145, 94, 143, .34) 43%, transparent 74%);
-}
-.nishi-aurora-three {
-  background: radial-gradient(ellipse, rgba(230, 197, 141, .52) 0%, rgba(52, 75, 120, .28) 50%, transparent 76%);
-}
-.nishi-moon-halo {
-  background: radial-gradient(circle, rgba(255, 241, 248, .17), rgba(217, 167, 199, .08) 48%, transparent 72%);
-}
-.nishi-moon {
-  background: radial-gradient(circle at 34% 30%, #fffafc 0%, #f8e9f2 34%, #d9a7c7 72%, #9caed0 100%);
-  box-shadow: 0 0 18px rgba(255, 235, 246, .76), 0 0 54px rgba(217, 167, 199, .38), 0 0 100px rgba(52, 75, 120, .22);
-}
-
-.ot7-photo-card:hover {
-  border-color: rgba(217, 167, 199, .78);
-  box-shadow: 0 18px 48px rgba(52, 75, 120, .3);
-}
-
-/* Subtle rose-gold and blue highlights replace the all-purple glow. */
-.animate-pulse-glow {
-  animation-name: royalDreamPulse;
-}
-@keyframes royalDreamPulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(52, 75, 120, .42); }
-  50% { box-shadow: 0 0 34px rgba(217, 167, 199, .5), 0 0 48px rgba(230, 197, 141, .16); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-pulse-glow { animation: none; }
-}
-
-
-/* ===== Dreamy Royal sky: layered midnight, rose nebula and champagne dust ===== */
-.nishi-galaxy-background {
-  background:
-    radial-gradient(ellipse 72% 42% at 50% 34%, rgba(91, 112, 158, .24), transparent 72%),
-    radial-gradient(ellipse 48% 34% at 16% 22%, rgba(217, 167, 199, .22), transparent 72%),
-    radial-gradient(ellipse 42% 38% at 86% 48%, rgba(117, 91, 145, .2), transparent 74%),
-    radial-gradient(ellipse 54% 34% at 50% 100%, rgba(230, 197, 141, .12), transparent 76%),
-    linear-gradient(155deg, #17152f 0%, #17112d 38%, #100d23 72%, #090816 100%);
-}
-.nishi-aurora {
-  opacity: .25;
-  filter: blur(76px);
-}
-.nishi-aurora-one {
-  background: radial-gradient(ellipse, rgba(116, 139, 190, .86) 0%, rgba(52, 75, 120, .42) 44%, transparent 74%);
+  background: radial-gradient(ellipse, rgba(115,204,229,.9) 0%, rgba(28,105,139,.48) 44%, transparent 74%);
 }
 .nishi-aurora-two {
   opacity: .2;
-  background: radial-gradient(ellipse, rgba(230, 177, 207, .82) 0%, rgba(145, 94, 143, .3) 46%, transparent 76%);
+  background: radial-gradient(ellipse, rgba(242,173,196,.86) 0%, rgba(164,104,139,.34) 45%, transparent 76%);
 }
 .nishi-aurora-three {
-  opacity: .17;
-  background: radial-gradient(ellipse, rgba(230, 197, 141, .55) 0%, rgba(92, 111, 157, .25) 48%, transparent 76%);
+  opacity: .15;
+  background: radial-gradient(ellipse, rgba(156,140,201,.62) 0%, rgba(69,111,145,.25) 48%, transparent 76%);
 }
 .nishi-dream-dust {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .42;
+  opacity: .48;
   background-image:
-    radial-gradient(1px 1px at 12% 18%, rgba(255,250,252,.9) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 28% 72%, rgba(230,197,141,.9) 50%, transparent 100%),
-    radial-gradient(1px 1px at 67% 24%, rgba(255,250,252,.8) 50%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 82% 66%, rgba(217,167,199,.85) 50%, transparent 100%),
-    radial-gradient(1px 1px at 46% 48%, rgba(183,201,239,.85) 50%, transparent 100%);
-  background-size: 190px 170px, 260px 230px, 220px 190px, 300px 250px, 170px 210px;
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.8) 58%, transparent 100%);
+    radial-gradient(1px 1px at 12% 18%, rgba(245,247,250,.95) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 28% 72%, rgba(169,223,240,.95) 50%, transparent 100%),
+    radial-gradient(1px 1px at 67% 24%, rgba(245,247,250,.85) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 82% 66%, rgba(242,173,196,.9) 50%, transparent 100%),
+    radial-gradient(1px 1px at 46% 48%, rgba(189,203,217,.9) 50%, transparent 100%);
 }
 .nishi-moon-halo {
-  background: radial-gradient(circle, rgba(255, 241, 248, .2), rgba(217, 167, 199, .09) 46%, rgba(230,197,141,.04) 62%, transparent 74%);
+  background: radial-gradient(circle, rgba(245,247,250,.24), rgba(169,223,240,.1) 46%, rgba(242,173,196,.05) 62%, transparent 74%);
 }
+.nishi-moon {
+  background: radial-gradient(circle at 34% 30%, #fff 0%, #eaf8fc 38%, #b8e7f3 72%, #9c8cc9 100%);
+  box-shadow: 0 0 18px rgba(245,247,250,.82), 0 0 54px rgba(169,223,240,.44), 0 0 100px rgba(242,173,196,.2);
+}
+.text-shimmer {
+  background-image: linear-gradient(100deg, #fff 8%, var(--ice-blue) 30%, var(--sakura-pink) 52%, #d8d8ef 72%, #fff 92%);
+  background-size: 220% auto;
+}
+.glass-card {
+  background: linear-gradient(145deg, rgba(28,73,102,.58), rgba(11,32,52,.84) 58%, rgba(7,24,39,.94));
+  border-color: rgba(169,223,240,.24);
+  box-shadow: 0 20px 60px rgba(2,10,18,.58), inset 0 1px 0 rgba(245,247,250,.1);
+}
+.gradient-border::before {
+  background: linear-gradient(135deg, rgba(169,223,240,.78), rgba(242,173,196,.68), rgba(156,140,201,.4), rgba(169,223,240,.72));
+}
+:focus-visible { outline-color: rgba(169,223,240,.95); }
+.ot7-photo-card:hover {
+  border-color: rgba(169,223,240,.82);
+  box-shadow: 0 18px 48px rgba(28,105,139,.32);
+}
+.animate-pulse-glow { animation-name: celestialPulse; }
+@keyframes celestialPulse {
+  0%,100% { box-shadow: 0 0 20px rgba(169,223,240,.34); }
+  50% { box-shadow: 0 0 34px rgba(242,173,196,.48), 0 0 48px rgba(169,223,240,.18); }
+}
+
+/* Re-map Tailwind's old purple/fuchsia utilities to the new ocean + sakura system. */
+:is([class*="text-purple-"],[class*="text-violet-"]) { color: var(--ice-blue) !important; }
+:is([class*="text-fuchsia-"],[class*="text-pink-"]) { color: var(--sakura-pink) !important; }
+:is([class*="bg-purple-"],[class*="bg-violet-"]) { background-color: rgba(28,73,102,.72) !important; }
+:is([class*="bg-fuchsia-"],[class*="bg-pink-"]) { background-color: rgba(242,173,196,.16) !important; }
+:is([class*="border-purple-"],[class*="border-violet-"]) { border-color: rgba(169,223,240,.38) !important; }
+:is([class*="border-fuchsia-"],[class*="border-pink-"]) { border-color: rgba(242,173,196,.42) !important; }
+:is([class*="ring-purple-"],[class*="ring-violet-"]) { --tw-ring-color: rgba(169,223,240,.65) !important; }
+:is([class*="shadow-purple-"],[class*="shadow-violet-"]) { --tw-shadow-color: rgba(28,105,139,.32) !important; }
+[class*="from-purple-"],[class*="from-violet-"] {
+  --tw-gradient-from: #1c4966 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(28 73 102 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+[class*="via-fuchsia-"],[class*="via-pink-"] { --tw-gradient-to: rgb(242 173 196 / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), #f2adc4 var(--tw-gradient-via-position), var(--tw-gradient-to) !important; }
+[class*="to-fuchsia-"],[class*="to-pink-"] { --tw-gradient-to: #f2adc4 var(--tw-gradient-to-position) !important; }
+:is([class*="hover:text-purple-"],[class*="hover:text-violet-"]):hover { color: var(--pearl-white) !important; }
+:is([class*="hover:border-purple-"],[class*="hover:border-violet-"]):hover { border-color: var(--ice-blue) !important; }
+
 @media (max-width: 640px) {
   .nishi-aurora { filter: blur(54px); opacity: .18; }
-  .nishi-dream-dust { opacity: .3; }
+  .nishi-dream-dust { opacity: .34; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nishi-dream-dust { animation: none; }
+  .animate-pulse-glow { animation: none; }
 }
