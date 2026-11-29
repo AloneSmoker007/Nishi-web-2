@@ -52,7 +52,7 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
       </motion.h1>
 
       <p className="relative z-10 mt-1 text-center text-xs text-purple-200/80">
-        Someone made a whole universe for you 💜
+        A little surprise, made just for you 💜
       </p>
 
       {/* Envelope */}
@@ -169,10 +169,10 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
               </div>
               <p className="font-script text-3xl text-white">Welcome to ♥</p>
               <p className="font-script text-shimmer text-4xl leading-tight">
-                Nishi’s Purple Universe
+                Nishi’s Purple Surprise
               </p>
               <p className="mt-3 text-xs leading-relaxed text-purple-100/85">
-                Seven stars, one purple sky, and a thousand little dreams — all waiting for you inside.
+                Seven BTS members, favourite songs, and little memories — all waiting for you inside.
               </p>
               <button
                 type="button"
