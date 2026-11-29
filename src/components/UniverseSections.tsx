@@ -56,7 +56,7 @@ export function UniverseSections({ currentTrack, isPlaying, onSelectTrack }: Uni
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { href: '#ot7', title: 'OT7 Constellation', desc: 'Seven stars shining as one family.', img: 'assets/ai/realm-ot7-alt.jpg' },
-            { href: '#music', title: 'Music Galaxy', desc: '7 full playable tracks & BTS favorites.', img: 'assets/ai/realm-music.jpg' },
+            { href: '#music', title: 'BTS Playlist', desc: '7 full playable tracks & BTS favorites.', img: 'assets/ai/realm-music.jpg' },
             { href: '#taehyung', title: "V's Violet Corner", desc: "Kim Taehyung's royal violet sanctuary.", img: 'assets/ai/v-violet-corner.jpg' },
             { href: '#busan', title: 'Busan Memories', desc: 'Unforgettable concert lights & keepsakes.', img: 'assets/ai/realm-memory.jpg' },
             { href: '#quest', title: 'Seven-Star Quest', desc: 'Playable 60fps star-catching mini-game.', img: 'assets/ai/realm-quest.jpg' },
@@ -251,7 +251,7 @@ export function UniverseSections({ currentTrack, isPlaying, onSelectTrack }: Uni
             <h2 className="font-script text-shimmer mt-1 text-5xl">V's Violet Corner</h2>
             <p className="mt-3 text-sm leading-relaxed text-purple-100/90">
               Dedicated to Kim Taehyung — the soul behind "I Purple You", velvet baritone vocals, timeless style, and
-              the warmest purple light in Nishi's universe.
+              a special place in Nishi's heart.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {['Kim Taehyung', 'I Purple You 💜', 'Violet Star', 'Winter Bear'].map((tag) => (
@@ -275,17 +275,17 @@ export function UniverseSections({ currentTrack, isPlaying, onSelectTrack }: Uni
         </div>
       </section>
 
-      {/* 5. Music Galaxy */}
+      {/* 5. BTS Playlist */}
       <section id="music" className="mx-auto max-w-5xl px-4 py-12">
         <div className="mb-6 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-fuchsia-300">7 Playable Tracks</p>
-          <h2 className="font-script text-shimmer mt-1 text-5xl">Music Galaxy</h2>
+          <h2 className="font-script text-shimmer mt-1 text-5xl">BTS Playlist</h2>
         </div>
 
         <div className="grid gap-5 lg:grid-cols-2">
           <div className="glass-card gradient-border rounded-3xl p-5">
             <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-white">
-              <Disc3 className="h-4 w-4 text-fuchsia-300" /> Universe Soundtrack (Real Audio)
+              <Disc3 className="h-4 w-4 text-fuchsia-300" /> Nishi's Playlist
             </h3>
             <ul className="space-y-2">
               {TRACKS.map((t, idx) => {
@@ -441,7 +441,7 @@ export function UniverseSections({ currentTrack, isPlaying, onSelectTrack }: Uni
             >
               <p className="font-script text-3xl text-purple-900">To my dearest Nishi ♥</p>
               <p className="mt-3 text-sm leading-relaxed">
-                This entire purple universe was built just for you — from the seven stars of BTS and V's Violet Corner
+                This purple surprise was made just for you — with all seven BTS members and a special Violet Corner for V
                 to your dream BMW road and Busan memories. No matter how far the miles are, may your days always stay
                 bright, peaceful, and full of purple magic.
               </p>
