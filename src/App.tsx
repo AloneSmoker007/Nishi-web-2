@@ -105,22 +105,23 @@ export function App() {
 
         <BirthdayBook language={language} />
         <StoryChapter language={language} />
-        <MemoryGallery />
+        <MemoryGallery language={language} />
         <ScratchReveal language={language} />
         <WishCards language={language} />
-        <BirthdayCake />
+        <BirthdayCake language={language} />
         <SimpleMusicPlayer
           track={track}
           isPlaying={isPlaying}
           currentTime={currentTime}
           duration={duration}
+          language={language}
           onTogglePlay={togglePlay}
           onPrevious={() => changeTrack(-1)}
           onNext={() => changeTrack(1)}
           onSeek={seek}
         />
         <PersonalLetter language={language} />
-        <FlowerReveal />
+        <FlowerReveal language={language} />
 
         <footer className="film-footer">
           <span className="footer-heart">♥</span>
