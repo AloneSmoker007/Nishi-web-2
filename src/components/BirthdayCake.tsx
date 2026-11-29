@@ -18,12 +18,9 @@ export function BirthdayCake() {
   const allOut = lit.every((value) => !value);
 
   const blowOne = (index: number) => {
-    setLit((current) => {
-      const next = [...current];
-      next[index] = false;
-      if (next.every((value) => !value)) setWishMade(true);
-      return next;
-    });
+    const next = lit.map((value, currentIndex) => currentIndex === index ? false : value);
+    setLit(next);
+    if (next.every((value) => !value)) setWishMade(true);
   };
 
   const reset = () => {
