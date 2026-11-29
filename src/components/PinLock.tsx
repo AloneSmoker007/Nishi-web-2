@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Delete, Lock, Sparkles } from 'lucide-react';
+import { Delete, Lock, Heart } from 'lucide-react';
 
 type Mood = 'idle' | 'thinking' | 'sad' | 'crying' | 'happy';
 
@@ -100,7 +100,7 @@ export function PinLock({ onUnlock }: { onUnlock: () => void }) {
         </div>
 
         <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-fuchsia-300">
-          <Sparkles className="h-3.5 w-3.5" /> A Little Secret For You
+          <Heart className="h-3.5 w-3.5" /> A Little Secret For You
         </p>
         <h1 className="font-script text-shimmer mt-1 text-4xl">
           Nishi’s Purple Surprise
