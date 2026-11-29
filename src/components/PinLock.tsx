@@ -30,7 +30,7 @@ export function PinLock({ onUnlock }: { onUnlock: () => void }) {
     if (next.length === 8) {
       if (next === CORRECT_PIN) {
         setMood('happy');
-        setStatus('Welcome home, Nishi! Opening your purple universe… 🎉💜');
+        setStatus('Welcome back, Nishi! Your purple surprise is opening… 🎉💜');
         window.setTimeout(() => onUnlock(), 650);
       } else {
         const nextWrong = wrongCount + 1;
@@ -80,7 +80,7 @@ export function PinLock({ onUnlock }: { onUnlock: () => void }) {
       id="pin-lock"
       role="dialog"
       aria-modal="true"
-      aria-label="Nishi's Purple Universe PIN Lock"
+      aria-label="Nishi's Purple Surprise PIN Lock"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#090318]/92 px-4 py-6 backdrop-blur-xl"
     >
       <div
@@ -103,7 +103,7 @@ export function PinLock({ onUnlock }: { onUnlock: () => void }) {
           <Sparkles className="h-3.5 w-3.5" /> A Little Secret For You
         </p>
         <h1 className="font-script text-shimmer mt-1 text-4xl">
-          Nishi’s Purple Universe
+          Nishi’s Purple Surprise
         </h1>
 
         <p className="mt-2 min-h-[2.4rem] text-xs font-medium text-purple-100/90" aria-live="polite">
