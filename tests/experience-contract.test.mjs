@@ -44,3 +44,11 @@ test('global styling includes reduced-motion and mobile layout support', async (
   assert.match(css, /max-width\s*:\s*(640|680|720)px/);
   assert.match(css, /:focus-visible/);
 });
+
+test('PIN input stays synchronous across rapid taps and checks the known birthday code', async () => {
+  const pin = await read('../src/components/PinLock.tsx');
+  assert.match(pin, /enteredRef/);
+  assert.match(pin, /next === CORRECT_PIN/);
+  assert.match(pin, /unlockTimerRef/);
+  assert.match(pin, /clearTimeout\(resetTimerRef\.current\)/);
+});
