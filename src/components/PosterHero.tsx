@@ -14,7 +14,6 @@ import {
   Mail,
   Menu,
   MessageCircleHeart,
-  Moon,
   Music,
   Pause,
   Play,
@@ -24,7 +23,6 @@ import {
   SkipForward,
   Sparkles,
   Star,
-  Sun,
   X,
 } from 'lucide-react';
 import type { Track } from '../data/universe';
@@ -36,8 +34,6 @@ interface PosterHeroProps {
   duration: number;
   shuffle: boolean;
   repeat: boolean;
-  glowMode: 'vivid' | 'twilight';
-  onToggleGlow: () => void;
   onTogglePlay: () => void;
   onPrev: () => void;
   onNext: () => void;
@@ -60,8 +56,6 @@ export function PosterHero({
   duration,
   shuffle,
   repeat,
-  glowMode,
-  onToggleGlow,
   onTogglePlay,
   onPrev,
   onNext,
@@ -82,37 +76,8 @@ export function PosterHero({
 
   return (
     <section id="home" className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden">
-      {/* Full-Bleed Fantasy Castle Background */}
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <img
-          src="assets/ai/hero-castle.jpg"
-          alt="Moonlit purple castle above a waterfall with roses and lanterns"
-          fetchPriority="high"
-          decoding="async"
-          className={`h-full w-full object-cover object-[center_26%] transition-all duration-700 ${
-            glowMode === 'vivid' ? 'brightness-95 saturate-125 contrast-105' : 'brightness-75 saturate-110'
-          }`}
-        />
-        <div className="absolute inset-0 bg-[radial-gradient(62%_52%_at_50%_34%,rgba(168,85,247,0.14)_0%,rgba(18,6,38,0.34)_56%,rgba(10,3,24,0.84)_100%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0f0424]/70 via-transparent to-[#0b031d]/90" />
-
-        {/* Floating Neon Butterflies */}
-        <span className="animate-float-slow absolute right-[23%] top-[19%] text-2xl drop-shadow-[0_0_14px_rgba(232,121,249,0.95)]">
-          🦋
-        </span>
-        <span
-          className="animate-float-slow absolute left-[22%] top-[53%] text-xl drop-shadow-[0_0_14px_rgba(216,118,255,0.95)]"
-          style={{ animationDelay: '-2.2s' }}
-        >
-          🦋
-        </span>
-        <span
-          className="animate-float-slow absolute bottom-[24%] right-[21%] text-xl drop-shadow-[0_0_14px_rgba(192,102,255,0.95)]"
-          style={{ animationDelay: '-4.1s' }}
-        >
-          🦋
-        </span>
-      </div>
+      {/* Clean purple-and-white backdrop — no sky, moon, or floral theme */}
+      <div className="pointer-events-none absolute inset-0 z-0 nishi-hero-backdrop" />
 
       {/* Top Pill Navbar */}
       <header
@@ -133,7 +98,7 @@ export function PosterHero({
             </span>
             <span className="h-5 w-px bg-purple-200/35" />
             <span className="font-script text-2xl text-white drop-shadow-[0_0_12px_rgba(216,130,255,0.85)]">
-              Nishi's Purple Universe ♥
+              Nishi's Purple Surprise ♥
             </span>
           </a>
 
@@ -177,17 +142,8 @@ export function PosterHero({
             </a>
           </nav>
 
-          {/* Right Sun/Moon Toggle + Heart */}
+          {/* Right Heart + Navigation */}
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleGlow}
-              aria-label="Toggle sky brightness"
-              className="inline-flex items-center gap-1.5 rounded-full border border-purple-300/30 bg-[#220e48]/80 px-2.5 py-1.5 text-xs font-semibold text-purple-100 transition hover:border-fuchsia-300/70"
-            >
-              <Sun className={`h-3.5 w-3.5 ${glowMode === 'vivid' ? 'text-amber-300' : 'opacity-40'}`} />
-              <Moon className={`h-3.5 w-3.5 ${glowMode === 'twilight' ? 'text-fuchsia-300' : 'opacity-40'}`} />
-            </button>
             <a
               href="#letter"
               aria-label="Jump to secret letter"
@@ -250,7 +206,7 @@ export function PosterHero({
             </p>
             <h1 className="font-script text-shimmer mt-0.5 text-5xl leading-[1.02] sm:text-6xl">
               Nishi's
-              <span className="block">Purple Universe ♥</span>
+              <span className="block">Purple Surprise ♥</span>
             </h1>
             <p className="mt-2 max-w-[27ch] text-xs leading-relaxed text-purple-100/95 drop-shadow">
               A special world, made just for you… by ARMY, with endless love 💜
@@ -259,13 +215,13 @@ export function PosterHero({
               href="#promise"
               className="animate-pulse-glow mt-3 inline-flex items-center gap-1.5 rounded-full border border-fuchsia-200/65 bg-gradient-to-r from-fuchsia-600 via-purple-600 to-violet-700 px-4 py-2 text-xs font-bold text-white transition hover:scale-105"
             >
-              <Sparkles className="h-3.5 w-3.5" /> Explore Our Universe →
+              <Sparkles className="h-3.5 w-3.5" /> Open Your Surprise →
             </a>
           </div>
 
           {/* Left Glass Menu */}
           <nav
-            aria-label="Quick universe shortcuts"
+            aria-label="Quick links"
             className="glass-card gradient-border w-full max-w-[240px] rounded-2xl p-2"
           >
             {[
@@ -312,20 +268,20 @@ export function PosterHero({
               <svg viewBox="0 0 120 112" fill="none" className="h-full w-full">
                 <defs>
                   <linearGradient id="v2-gold" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#fff4c4" />
-                    <stop offset="50%" stopColor="#f3c669" />
-                    <stop offset="100%" stopColor="#b7791f" />
+                    <stop offset="0%" stopColor="#ffffff" />
+                    <stop offset="50%" stopColor="#d9c9ef" />
+                    <stop offset="100%" stopColor="#ffffff" />
                   </linearGradient>
                   <radialGradient id="v2-gem" cx="45%" cy="35%" r="65%">
-                    <stop offset="0%" stopColor="#f5d0fe" />
-                    <stop offset="45%" stopColor="#a855f7" />
-                    <stop offset="100%" stopColor="#4c1d95" />
+                    <stop offset="0%" stopColor="#ffffff" />
+                    <stop offset="45%" stopColor="#7652a8" />
+                    <stop offset="100%" stopColor="#24113b" />
                   </radialGradient>
                 </defs>
                 <path
                   d="M60 100C60 100 14 70 14 38C14 21 27 10 42 10C51 10 57 15 60 22C63 15 69 10 78 10C93 10 106 21 106 38C106 70 60 100 60 100Z"
                   fill="url(#v2-gem)"
-                  stroke="url(#v2-gold)"
+                  stroke="#ffffff"
                   strokeWidth="4.5"
                 />
                 <circle cx="60" cy="46" r="8.5" fill="#1e073b" />
@@ -356,7 +312,7 @@ export function PosterHero({
               <span className="inline-flex items-center gap-1.5">
                 <Music className="h-3.5 w-3.5 text-fuchsia-300" /> Now Playing
               </span>
-              <a href="#music" className="text-purple-200/80 transition hover:text-white" aria-label="Open Music Galaxy">
+              <a href="#music" className="text-purple-200/80 transition hover:text-white" aria-label="Open BTS playlist">
                 <ChevronRight className="h-4 w-4" />
               </a>
             </div>
@@ -469,13 +425,12 @@ export function PosterHero({
           </aside>
 
           {/* Tilted Cream Parchment Letter */}
-          <figure className="relative w-full max-w-[258px] -rotate-2 rounded-xl border border-amber-100/80 bg-gradient-to-br from-[#fff8eb] via-[#f6e7cc] to-[#ebd2ad] p-3.5 text-center text-[#3d1c4f] shadow-[0_16px_36px_rgba(8,2,22,0.7)] transition hover:rotate-0 hover:shadow-[0_20px_44px_rgba(8,2,22,0.8)]">
-            <span className="pointer-events-none absolute -bottom-2.5 -left-2.5 text-2xl drop-shadow">🌹</span>
-            <p className="font-script text-xl text-purple-900">To my dearest Nishi ♥</p>
-            <p className="mt-1 text-[11px] leading-relaxed text-purple-950/90">
+          <figure className="relative w-full max-w-[258px] -rotate-2 rounded-xl border border-white/25 bg-gradient-to-br from-[#281442] via-[#1a0b2d] to-[#10051f] p-3.5 text-center text-white shadow-[0_16px_36px_rgba(8,2,22,0.7)] transition hover:rotate-0 hover:shadow-[0_20px_44px_rgba(8,2,22,0.8)]">
+            <p className="font-script text-xl text-white">To my dearest Nishi ♥</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-white/85">
               You make the world brighter, our hearts happier, and life more beautiful… I purple you always! ♥
             </p>
-            <figcaption className="font-script mt-1.5 text-right text-lg text-purple-900">— BTS &amp; Bilal ♥</figcaption>
+            <figcaption className="font-script mt-1.5 text-right text-lg text-white">— BTS &amp; Bilal ♥</figcaption>
           </figure>
         </div>
       </div>

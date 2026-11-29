@@ -11,29 +11,9 @@ function createStarTexture() {
 
   const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
   grad.addColorStop(0, 'rgba(255,255,255,1)');
-  grad.addColorStop(0.2, 'rgba(250,232,255,0.95)');
-  grad.addColorStop(0.48, 'rgba(216,180,254,0.48)');
-  grad.addColorStop(1, 'rgba(168,85,247,0)');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, size, size);
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.needsUpdate = true;
-  return texture;
-}
-
-function createNebulaTexture() {
-  const size = 128;
-  const canvas = document.createElement('canvas');
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return new THREE.Texture();
-
-  const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, 'rgba(192,132,252,0.5)');
-  grad.addColorStop(0.4, 'rgba(147,51,234,0.25)');
-  grad.addColorStop(1, 'rgba(91,33,182,0)');
+  grad.addColorStop(0.18, 'rgba(245,248,252,0.82)');
+  grad.addColorStop(0.42, 'rgba(220,229,238,0.22)');
+  grad.addColorStop(1, 'rgba(220,229,238,0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
@@ -73,73 +53,66 @@ export function GalaxyBackground() {
     el.appendChild(renderer.domElement);
 
     const starTexture = createStarTexture();
-    const nebulaTexture = createNebulaTexture();
-    const count = window.innerWidth < 640 ? 460 : 820;
+    const count = window.innerWidth < 640 ? 520 : 1050;
     const positions = new Float32Array(count * 3);
-    const colors = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
-    const palette = ['#ffffff', '#f5d0fe', '#e9d5ff', '#c084fc', '#fbcfe8', '#fde68a'].map(
-      (color) => new THREE.Color(color)
-    );
+    const phases = new Float32Array(count);
+    const colors = new Float32Array(count * 3);
 
     for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 22;
+      positions[i * 3] = (Math.random() - 0.5) * 24;
       positions[i * 3 + 1] = (Math.random() - 0.5) * 18;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 14;
-      const color = palette[Math.floor(Math.random() * palette.length)];
-      colors[i * 3] = color.r;
-      colors[i * 3 + 1] = color.g;
-      colors[i * 3 + 2] = color.b;
-      sizes[i] = Math.random();
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 16;
+      const white = 0.88 + Math.random() * 0.12;
+      colors[i * 3] = white;
+      colors[i * 3 + 1] = white * (0.985 + Math.random() * 0.015);
+      colors[i * 3 + 2] = white * (0.96 + Math.random() * 0.04);
+      sizes[i] = 0.65 + Math.pow(Math.random(), 3) * 2.2;
+      phases[i] = Math.random() * Math.PI * 2;
     }
 
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    geometry.setAttribute('starSize', new THREE.BufferAttribute(sizes, 1));
+    geometry.setAttribute('starPhase', new THREE.BufferAttribute(phases, 1));
 
-    const material = new THREE.PointsMaterial({
-      size: window.innerWidth < 640 ? 0.14 : 0.17,
-      map: starTexture,
-      vertexColors: true,
+    const material = new THREE.ShaderMaterial({
       transparent: true,
-      opacity: 0.85,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      sizeAttenuation: true,
+      uniforms: { uTime: { value: 0 } },
+      vertexShader: `
+        attribute float starSize;
+        attribute float starPhase;
+        varying vec3 vColor;
+        varying float vTwinkle;
+        uniform float uTime;
+        void main() {
+          vColor = color;
+          vTwinkle = 0.72 + 0.28 * sin(uTime * (0.35 + starPhase * 0.08) + starPhase);
+          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = starSize * vTwinkle * (150.0 / -mvPosition.z);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: `
+        varying vec3 vColor;
+        varying float vTwinkle;
+        void main() {
+          float radius = length(gl_PointCoord - vec2(0.5));
+          float glow = (1.0 - smoothstep(0.02, 0.5, radius));
+          float core = (1.0 - smoothstep(0.0, 0.16, radius));
+          float alpha = (glow * 0.38 + core * 0.62) * vTwinkle;
+          if (alpha < 0.025) discard;
+          gl_FragColor = vec4(vColor, alpha);
+        }
+      `,
+      vertexColors: true,
     });
 
     const stars = new THREE.Points(geometry, material);
     scene.add(stars);
-
-    // Nebula clouds — soft purple wisps drifting in the background
-    const nebulaCount = window.innerWidth < 640 ? 6 : 10;
-    const nebulaPositions = new Float32Array(nebulaCount * 3);
-    const nebulaColors = new Float32Array(nebulaCount * 3);
-    const nebulaPalette = ['#7c3aed', '#a855f7', '#c026d3', '#6d28d9'].map((c) => new THREE.Color(c));
-    for (let i = 0; i < nebulaCount; i++) {
-      nebulaPositions[i * 3] = (Math.random() - 0.5) * 18;
-      nebulaPositions[i * 3 + 1] = (Math.random() - 0.5) * 14;
-      nebulaPositions[i * 3 + 2] = -4 - Math.random() * 3;
-      const c = nebulaPalette[Math.floor(Math.random() * nebulaPalette.length)];
-      nebulaColors[i * 3] = c.r;
-      nebulaColors[i * 3 + 1] = c.g;
-      nebulaColors[i * 3 + 2] = c.b;
-    }
-    const nebulaGeo = new THREE.BufferGeometry();
-    nebulaGeo.setAttribute('position', new THREE.BufferAttribute(nebulaPositions, 3));
-    nebulaGeo.setAttribute('color', new THREE.BufferAttribute(nebulaColors, 3));
-    const nebulaMat = new THREE.PointsMaterial({
-      size: 3.2,
-      map: nebulaTexture,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.18,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
-      sizeAttenuation: true,
-    });
-    const nebula = new THREE.Points(nebulaGeo, nebulaMat);
-    scene.add(nebula);
 
     let targetX = 0;
     let targetY = 0;
@@ -156,12 +129,9 @@ export function GalaxyBackground() {
       if (disposed || document.hidden) return;
       if (!reducedMotion) {
         elapsed += 0.012;
-        stars.rotation.y += 0.00028;
-        stars.rotation.x += 0.0001;
-        nebula.rotation.y -= 0.00012;
-        nebula.rotation.x += 0.00006;
-        material.opacity = 0.75 + Math.sin(elapsed) * 0.1;
-        nebulaMat.opacity = 0.15 + Math.sin(elapsed * 0.7) * 0.04;
+        stars.rotation.y += 0.000035;
+        stars.rotation.x += 0.000012;
+        material.uniforms.uTime.value = elapsed;
         camera.position.x += (targetX - camera.position.x) * 0.025;
         camera.position.y += (-targetY - camera.position.y) * 0.025;
         camera.lookAt(0, 0, 0);
@@ -199,10 +169,7 @@ export function GalaxyBackground() {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       geometry.dispose();
       material.dispose();
-      nebulaGeo.dispose();
-      nebulaMat.dispose();
       starTexture.dispose();
-      nebulaTexture.dispose();
       renderer?.dispose();
       renderer?.domElement.remove();
     };
@@ -210,9 +177,6 @@ export function GalaxyBackground() {
 
   return (
     <div ref={mountRef} className="nishi-galaxy-background" aria-hidden="true">
-      <div className="nishi-aurora nishi-aurora-one" />
-      <div className="nishi-aurora nishi-aurora-two" />
-      <div className="nishi-aurora nishi-aurora-three" />
       <div className="nishi-moon-halo">
         <div className="nishi-moon" />
       </div>

@@ -89,10 +89,10 @@
 
   <!-- title -->
   <text x="600" y="146" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
-        font-size="72" font-style="italic" fill="url(#titleG)">Nishi's Purple Universe</text>
+        font-size="72" font-style="italic" fill="url(#titleG)">Nishi's Purple Surprise</text>
   <text x="600" y="196" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
         font-size="23" letter-spacing="11" fill="#C77DFF">A CINEMATIC FAN TRIBUTE · OT7 · ARMY</text>
   <rect x="470" y="222" width="260" height="3" rx="1.5" fill="url(#rainbow)" opacity=".85"/>
   <text x="600" y="600" text-anchor="middle" font-family="Georgia, serif" font-style="italic"
-        font-size="26" fill="#E7CFFF">Seven stars · one sky · a thousand little dreams</text>
+        font-size="26" fill="#E7CFFF">BTS OT7 · Music · Memories · Made with love</text>
 </svg>
