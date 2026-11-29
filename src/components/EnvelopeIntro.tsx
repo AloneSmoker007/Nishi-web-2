@@ -22,11 +22,11 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
       role="dialog"
       aria-modal="true"
       aria-label="A letter for Nishi"
-      className="fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-[#080217]/95 px-4 py-8 backdrop-blur-xl"
+      className="fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-[#080217]/95 px-4 py-8 backdrop-blur-md"
     >
       {/* soft glowing backdrop */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.28),transparent_68%)] blur-2xl" />
+        <div className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.28),transparent_68%)] blur-lg" />
         <div className="absolute left-[18%] top-[22%] h-2 w-2 rounded-full bg-fuchsia-200/80 shadow-[0_0_16px_rgba(232,121,249,0.9)]" />
         <div className="absolute right-[22%] top-[30%] h-1.5 w-1.5 rounded-full bg-purple-100/80 shadow-[0_0_14px_rgba(216,180,254,0.9)]" />
         <div className="absolute bottom-[26%] left-[30%] h-1.5 w-1.5 rounded-full bg-amber-200/80 shadow-[0_0_14px_rgba(253,230,138,0.9)]" />
@@ -70,11 +70,11 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
               transition={{ type: 'spring', stiffness: 145, damping: 18 }}
               whileHover={reduceMotion ? undefined : { y: -6 }}
               whileTap={{ scale: 0.97 }}
-              className="group relative block w-full cursor-pointer [transform-style:preserve-3d]"
+              className="group relative block w-full cursor-pointer transform-gpu [will-change:transform,opacity] [transform-style:preserve-3d]"
             >
               <span className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(232,121,249,0.32),transparent_70%)] blur-xl" />
 
-              <svg viewBox="0 0 330 220" className="relative w-full drop-shadow-[0_18px_40px_rgba(8,2,23,0.85)]">
+              <svg viewBox="0 0 330 220" className="relative w-full drop-shadow-[0_10px_22px_rgba(8,2,23,0.72)]">
                 <defs>
                   <linearGradient id="envBody" x1="0" y1="0" x2="0.4" y2="1">
                     <stop offset="0%" stopColor="#4c1d95" />
@@ -127,7 +127,7 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
                   stroke="#c084fc"
                   strokeOpacity="0.35"
                   strokeWidth="1.5"
-                  style={{ originX: '165px', originY: '78px' }}
+                  style={{ originX: '165px', originY: '78px', willChange: 'transform' }}
                   animate={stage === 'opening' ? { rotateX: -168 } : { rotateX: 0 }}
                   transition={{ duration: reduceMotion ? 0.2 : 0.55, ease: 'easeInOut' }}
                 />
@@ -157,8 +157,8 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
               initial={{ opacity: 0, y: 30, rotateY: 72, scale: 0.88 }}
               animate={{ opacity: 1, y: 0, rotateY: 0, scale: 1 }}
               transition={{ type: 'spring', stiffness: 105, damping: 16, mass: 0.9 }}
-              style={{ transformStyle: 'preserve-3d', backfaceVisibility: 'hidden' }}
-              className="relative overflow-hidden rounded-[2rem] border border-fuchsia-200/50 bg-[linear-gradient(145deg,rgba(62,27,112,.98),rgba(20,6,48,.98)_68%)] p-7 text-center shadow-[0_28px_90px_rgba(147,51,234,0.5)] sm:p-9"
+              style={{ transformStyle: 'preserve-3d', backfaceVisibility: 'hidden', willChange: 'transform, opacity' }}
+              className="relative transform-gpu overflow-hidden rounded-[2rem] border border-fuchsia-200/50 bg-[linear-gradient(145deg,rgba(62,27,112,.98),rgba(20,6,48,.98)_68%)] p-7 text-center shadow-[0_28px_90px_rgba(147,51,234,0.5)] sm:p-9"
             >
               <div className="pointer-events-none absolute inset-2 rounded-[1.55rem] border border-fuchsia-100/15" />
               <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-fuchsia-400/15 blur-3xl" />
