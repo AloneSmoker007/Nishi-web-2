@@ -81,7 +81,7 @@ export function App() {
         />
       )}
 
-      <main className={`film-main ${unlocked ? 'film-main-ready' : 'film-main-locked'}`} aria-hidden={!unlocked}>
+      <main className={`film-main ${unlocked ? 'film-main-ready' : 'film-main-locked'}`} aria-hidden={!unlocked} inert={!unlocked}>
         <header className="film-header">
           <a className="film-wordmark" href="#home" aria-label="Nishi's birthday surprise home">nishi <span>♥</span></a>
           <button type="button" className="language-toggle" onClick={() => setLanguage((current) => current === 'en' ? 'bn' : 'en')} aria-label={bn ? 'Switch to English' : 'বাংলায় দেখুন'}>
