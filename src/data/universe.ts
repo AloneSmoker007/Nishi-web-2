@@ -18,7 +18,7 @@ export interface Ot7Member {
 
 export const TRACKS: Track[] = [
   { id: 'purple-dawn', title: 'Purple Dawn', subtitle: 'BTS · Seven Stars', src: 'assets/audio/purple-dawn.mp3', emoji: '💜' },
-  { id: 'moonlit-castle', title: 'Moonlit Castle', subtitle: 'Nishi’s Universe', src: 'assets/audio/moonlit-castle.mp3', emoji: '🌙' },
+  { id: 'moonlit-castle', title: 'Moonlit Castle', subtitle: 'Made for Nishi', src: 'assets/audio/moonlit-castle.mp3', emoji: '🌙' },
   { id: 'starlight-waltz', title: 'Starlight Waltz', subtitle: 'Seven Stars · One Sky', src: 'assets/audio/starlight-waltz.mp3', emoji: '✨' },
   { id: 'rose-garden', title: 'Rose Garden', subtitle: 'Violet Corner', src: 'assets/audio/rose-garden.mp3', emoji: '🌹' },
   { id: 'paper-planes', title: 'Paper Planes', subtitle: 'Dream Sky', src: 'assets/audio/paper-planes.mp3', emoji: '🕊️' },
