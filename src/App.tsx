@@ -90,7 +90,7 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#030403] text-stone-100">
+    <div className="relative min-h-screen overflow-x-clip bg-[#10051f] text-stone-100">
       <audio
         ref={audioRef}
         preload="metadata"
