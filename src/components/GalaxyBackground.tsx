@@ -11,9 +11,9 @@ function createStarTexture() {
 
   const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
   grad.addColorStop(0, 'rgba(255,255,255,1)');
-  grad.addColorStop(0.2, 'rgba(250,232,255,0.95)');
-  grad.addColorStop(0.48, 'rgba(216,180,254,0.48)');
-  grad.addColorStop(1, 'rgba(168,85,247,0)');
+  grad.addColorStop(0.2, 'rgba(231,248,252,0.95)');
+  grad.addColorStop(0.48, 'rgba(169,223,240,0.48)');
+  grad.addColorStop(1, 'rgba(28,105,139,0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
@@ -31,10 +31,10 @@ function createNebulaTexture() {
   if (!ctx) return new THREE.Texture();
 
   const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, 'rgba(217,167,199,0.46)');
-  grad.addColorStop(0.38, 'rgba(91,112,158,0.25)');
-  grad.addColorStop(0.72, 'rgba(230,197,141,0.09)');
-  grad.addColorStop(1, 'rgba(36,18,63,0)');
+  grad.addColorStop(0, 'rgba(242,173,196,0.42)');
+  grad.addColorStop(0.38, 'rgba(169,223,240,0.26)');
+  grad.addColorStop(0.72, 'rgba(189,203,217,0.1)');
+  grad.addColorStop(1, 'rgba(7,24,39,0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
@@ -79,7 +79,7 @@ export function GalaxyBackground() {
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
-    const palette = ['#fffafc', '#f8e9f2', '#d9a7c7', '#b7c9ef', '#e6c58d', '#ffffff'].map(
+    const palette = ['#f5f7fa', '#eaf8fc', '#a9dff0', '#f2adc4', '#bdcbd9', '#ffffff'].map(
       (color) => new THREE.Color(color)
     );
 
@@ -112,11 +112,11 @@ export function GalaxyBackground() {
     const stars = new THREE.Points(geometry, material);
     scene.add(stars);
 
-    // Nebula clouds — soft purple wisps drifting in the background
+    // Nebula clouds — soft ocean-blue and sakura wisps drifting in the background
     const nebulaCount = window.innerWidth < 640 ? 6 : 10;
     const nebulaPositions = new Float32Array(nebulaCount * 3);
     const nebulaColors = new Float32Array(nebulaCount * 3);
-    const nebulaPalette = ['#344b78', '#6b79a8', '#d9a7c7', '#e6c58d', '#8c6b9f'].map((c) => new THREE.Color(c));
+    const nebulaPalette = ['#1c4966', '#73cce5', '#f2adc4', '#bdcbd9', '#9c8cc9'].map((c) => new THREE.Color(c));
     for (let i = 0; i < nebulaCount; i++) {
       nebulaPositions[i * 3] = (Math.random() - 0.5) * 18;
       nebulaPositions[i * 3 + 1] = (Math.random() - 0.5) * 14;
