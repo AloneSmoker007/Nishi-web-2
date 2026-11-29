@@ -40,7 +40,7 @@ const LETTERS: OpenWhenLetter[] = [
     subtitle: 'For 2 AM thoughts and starry ceilings',
     tag: 'Midnight Calm',
     body: [
-      'If your mind is racing tonight, let this little universe hold your worries until morning. Count seven purple stars slowly — one for each member of OT7.',
+      'If your mind is racing tonight, let this quiet note hold your worries until morning. Count seven purple stars slowly — one for each member of OT7.',
       'Tomorrow is a brand-new page, and you deserve gentle rest before it begins.',
     ],
     signOff: 'Sweetest purple dreams, Your Bilal 💜',
@@ -62,7 +62,7 @@ const LETTERS: OpenWhenLetter[] = [
     subtitle: 'A tiny pocket of sunshine',
     tag: 'Instant Joy',
     body: [
-      'Reminder: somewhere out there is a sleek BMW waiting for a Busan night drive, a purple stadium ocean glowing, and a guy who built a whole galaxy just to see you grin.',
+      'Reminder: somewhere out there is a sleek BMW waiting for a Busan night drive, a purple stadium ocean glowing, and someone who made this little surprise just to see you grin.',
       'There — I hope that pulled at least a tiny smile out of you.',
     ],
     signOff: 'Keep shining, Your Bilal 💜',
