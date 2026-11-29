@@ -82,7 +82,7 @@ export function GalaxyBackground() {
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       uniforms: { uTime: { value: 0 } },
-      vertexShader: \`
+      vertexShader: `
         attribute float starSize;
         attribute float starPhase;
         varying vec3 vColor;
@@ -95,8 +95,8 @@ export function GalaxyBackground() {
           gl_PointSize = starSize * vTwinkle * (150.0 / -mvPosition.z);
           gl_Position = projectionMatrix * mvPosition;
         }
-      \`,
-      fragmentShader: \`
+      `,
+      fragmentShader: `
         varying vec3 vColor;
         varying float vTwinkle;
         void main() {
@@ -107,7 +107,7 @@ export function GalaxyBackground() {
           if (alpha < 0.025) discard;
           gl_FragColor = vec4(vColor, alpha);
         }
-      \`,
+      `,
       vertexColors: true,
     });
 
