@@ -60,3 +60,18 @@ test('the bilingual story chapter has a labelled, visible heading', async () => 
   assert.match(story, /প্রতিটি সুন্দর গল্পে নতুন আলো আসে/);
   assert.match(story, /initial=\{false\}/);
 });
+
+test('recipient-facing sections support both English and Bangla copy', async () => {
+  const checks = [
+    ['BirthdayBook.tsx', 'জন্মদিনের শুভেচ্ছা'],
+    ['MemoryGallery.tsx', 'কিছু প্রিয় মুহূর্ত'],
+    ['BirthdayCake.tsx', 'জন্মদিনের একটি ইচ্ছা করো'],
+    ['SimpleMusicPlayer.tsx', 'একটু গান শোনা যাক'],
+    ['FlowerReveal.tsx', 'তোমার জন্য ফুল']
+  ];
+  for (const [file, phrase] of checks) {
+    const source = await read('../src/components/' + file);
+    assert.match(source, /language/);
+    assert.ok(source.includes(phrase), file + ' must include Bangla copy');
+  }
+});
