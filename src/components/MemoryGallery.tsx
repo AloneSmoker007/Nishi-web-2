@@ -91,7 +91,7 @@ export function MemoryGallery() {
               </span>
               <span className="text-xs font-bold text-purple-100">More memories coming</span>
               <span className="text-[11px] leading-snug text-purple-300/80">
-                Every photo Nishi sends here finds a home in this purple universe.
+                Every photo Nishi sends here gets its own little place in these memories.
               </span>
             </div>
           </div>
