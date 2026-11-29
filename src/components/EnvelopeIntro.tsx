@@ -112,7 +112,7 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
                     Nishi ♥
                   </text>
                   <text x="165" y="130" textAnchor="middle" fill="#8b5a2b" fontSize="9" letterSpacing="3">
-                    A PURPLE SECRET
+                    JUST FOR YOU
                   </text>
                 </motion.g>
 
@@ -172,7 +172,7 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
                 Nishi’s Purple Surprise
               </p>
               <p className="mt-3 text-xs leading-relaxed text-purple-100/85">
-                Seven BTS members, favourite songs, and little memories — all waiting for you inside.
+                A few favourite moments, music, and a letter — made with care just for you.
               </p>
               <button
                 type="button"
@@ -181,7 +181,7 @@ export function EnvelopeIntro({ onOpen }: EnvelopeIntroProps) {
               >
                 <Sparkles className="h-4 w-4" /> Step Inside
               </button>
-              <p className="mt-3 text-[11px] text-purple-200/80">A little secret is waiting on the next screen 💜</p>
+              <p className="mt-3 text-[11px] text-purple-200/80">Take your time and enjoy 💜</p>
               </div>
             </motion.div>
           )}
