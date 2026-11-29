@@ -1,17 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { BirthdayCake } from './components/BirthdayCake';
-import { BirthdayStarMap } from './components/BirthdayStarMap';
+import { Heart, Music2 } from 'lucide-react';
 import { EnvelopeIntro } from './components/EnvelopeIntro';
-import { FloatingMagic } from './components/FloatingMagic';
 import { PinLock } from './components/PinLock';
 import { MemoryGallery } from './components/MemoryGallery';
-import { OpenWhenLetters } from './components/OpenWhenLetters';
-
-import { PosterHero } from './components/PosterHero';
-import { SevenStarQuest } from './components/SevenStarQuest';
-import { StarWishes } from './components/StarWishes';
-import { Reveal } from './components/Reveal';
-import { UniverseSections } from './components/UniverseSections';
+import { SimpleMusicPlayer } from './components/SimpleMusicPlayer';
+import { PersonalLetter } from './components/PersonalLetter';
+import { FlowerReveal } from './components/FlowerReveal';
 import { TRACKS } from './data/universe';
 
 export function App() {
@@ -23,10 +17,7 @@ export function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [shuffle, setShuffle] = useState(false);
-  const [repeat, setRepeat] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-
   const track = TRACKS[trackIndex];
 
   useEffect(() => {
@@ -34,55 +25,25 @@ export function App() {
     if (!audio) return;
     audio.src = track.src;
     audio.load();
-    if (isPlaying) {
-      audio.play().catch(() => setIsPlaying(false));
-    }
+    if (isPlaying) audio.play().catch(() => setIsPlaying(false));
   }, [trackIndex]);
 
-  const handleTogglePlay = () => {
+  const togglePlay = () => {
     const audio = audioRef.current;
     if (!audio) return;
     if (isPlaying) {
       audio.pause();
       setIsPlaying(false);
     } else {
-      audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+      audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
     }
   };
 
-  const handleNext = () => {
-    if (shuffle) {
-      setTrackIndex((prev) => (prev + 1 + Math.floor(Math.random() * (TRACKS.length - 1))) % TRACKS.length);
-    } else {
-      setTrackIndex((prev) => (prev + 1) % TRACKS.length);
-    }
+  const changeTrack = (direction: -1 | 1) => {
+    setTrackIndex((current) => (current + direction + TRACKS.length) % TRACKS.length);
   };
 
-  const handlePrev = () => {
-    setTrackIndex((prev) => (prev - 1 + TRACKS.length) % TRACKS.length);
-  };
-
-  const handleSelectTrack = (idx: number) => {
-    const audio = audioRef.current;
-    if (idx === trackIndex) {
-      handleTogglePlay();
-      return;
-    }
-    setTrackIndex(idx);
-    if (audio) {
-      audio.src = TRACKS[idx].src;
-      audio.currentTime = 0;
-      audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
-    }
-  };
-
-  const handleSeek = (ratio: number) => {
+  const seek = (ratio: number) => {
     const audio = audioRef.current;
     if (!audio || !duration) return;
     audio.currentTime = ratio * duration;
@@ -90,16 +51,13 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#10051f] text-stone-100">
+    <div className="min-h-screen overflow-x-clip bg-[#0b0714] text-white">
       <audio
         ref={audioRef}
         preload="metadata"
-        loop={repeat}
-        onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onEnded={() => {
-          if (!repeat) handleNext();
-        }}
+        onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+        onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+        onEnded={() => changeTrack(1)}
       />
 
       {!envelopeDone && (
@@ -121,55 +79,46 @@ export function App() {
       )}
 
       <main>
-        <PosterHero
+        <section id="home" className="relative flex min-h-[76svh] items-center justify-center overflow-hidden px-5 py-24 text-center">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(124,58,237,.24),transparent_58%),linear-gradient(145deg,#10091e,#0b0714_65%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0b0714] to-transparent" />
+          <div className="relative z-10 mx-auto max-w-3xl">
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.34em] text-violet-200/80">A little something, just for you</p>
+            <h1 className="font-script text-6xl leading-tight text-white sm:text-8xl">Nishi, this is for you.</h1>
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-violet-100/75 sm:text-base">
+              A few favourite moments, music, and words from the heart.
+            </p>
+            <a href="#music" className="mt-8 inline-flex items-center gap-2 rounded-full border border-violet-200/35 bg-violet-300/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-violet-300/20">
+              <Music2 className="h-4 w-4" /> Begin
+            </a>
+          </div>
+        </section>
+
+        <div className="mx-auto flex max-w-5xl items-center justify-center gap-3 px-5 pb-2 text-violet-200/65">
+          <span className="h-px w-12 bg-violet-300/25" />
+          <Heart className="h-3.5 w-3.5" />
+          <span className="h-px w-12 bg-violet-300/25" />
+        </div>
+
+        <SimpleMusicPlayer
           track={track}
           isPlaying={isPlaying}
           currentTime={currentTime}
           duration={duration}
-          shuffle={shuffle}
-          repeat={repeat}
-          onTogglePlay={handleTogglePlay}
-          onPrev={handlePrev}
-          onNext={handleNext}
-          onToggleShuffle={() => setShuffle((s) => !s)}
-          onToggleRepeat={() => setRepeat((r) => !r)}
-          onSeek={handleSeek}
+          onTogglePlay={togglePlay}
+          onPrevious={() => changeTrack(-1)}
+          onNext={() => changeTrack(1)}
+          onSeek={seek}
         />
 
-        <Reveal>
-          <UniverseSections
-            currentTrack={track}
-            isPlaying={isPlaying}
-            onSelectTrack={handleSelectTrack}
-          />
-        </Reveal>
+        <MemoryGallery />
+        <PersonalLetter />
+        <FlowerReveal />
 
-        <Reveal>
-          <SevenStarQuest />
-        </Reveal>
-
-        <Reveal>
-          <MemoryGallery />
-        </Reveal>
-
-        <Reveal>
-          <OpenWhenLetters />
-        </Reveal>
-
-        <Reveal>
-          <BirthdayCake />
-        </Reveal>
-
-        <Reveal>
-          <BirthdayStarMap />
-        </Reveal>
-
-        <Reveal>
-          <StarWishes />
-        </Reveal>
+        <footer className="px-5 pb-10 pt-4 text-center text-xs text-violet-200/55">
+          Made with love, just for Nishi 💜
+        </footer>
       </main>
-
-      {unlocked && <FloatingMagic />}
     </div>
   );
 }
